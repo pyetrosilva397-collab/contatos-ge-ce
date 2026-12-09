@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0c0a0c">
+  <title>Contatos · Gabinete Estadual DeMolay Ceará</title>
+  <meta name="description" content="Diretório de contatos oficiais do Gabinete Estadual da Ordem DeMolay do Ceará.">
+  <link rel="icon" type="image/webp" href="assets/emblema.webp" id="favicon">
+  <link rel="apple-touch-icon" href="assets/emblema.webp">
+  <meta property="og:title" content="Contatos · Gabinete Estadual DeMolay Ceará">
+  <meta property="og:description" content="Diretório de contatos oficiais — Gestão Unidos pelo Propósito 2026/2027.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/emblema.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#directory">Pular para os contatos</a>
+
+  <header class="hero">
+    <div class="topbar">
+      <a class="topbar-logo" href="#directory" aria-label="Ir para os contatos do Gabinete Estadual do Ceará">
+        <img src="assets/emblema.webp" alt="Emblema do Gabinete Estadual da Ordem DeMolay do Ceará" width="493" height="184">
+      </a>
+      <span class="topbar-label">Contatos oficiais · Ceará</span>
+    </div>
+
+    <div class="hero-inner">
+      <img id="logo" class="hero-logo" src="" alt="Emblema do Gabinete Estadual DeMolay Ceará" width="640" height="640" hidden>
+      <p class="eyebrow" id="eyebrow">DeMolay Ceará • Gestão 2026/2027</p>
+      <h1 class="title">
+        <span id="title">Gabinete Estadual</span>
+        <span class="title-muted" id="subtitle"></span>
+      </h1>
+      <p class="tagline">Unidos servimos, pelo Propósito lideramos.</p>
+      <div class="hero-stats" aria-hidden="true">
+        <span class="stat"><b id="stat-contatos">0</b> contatos</span>
+        <span class="stat"><b id="stat-areas">0</b> áreas</span>
+      </div>
+      <a href="#directory" class="explore-btn" aria-label="Ir para os contatos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <div id="controls-sentinel" aria-hidden="true"></div>
+  <div id="controls" class="controls">
+    <div class="controls-surface">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label for="search" class="sr-only">Buscar contatos</label>
+        <input type="search" id="search" placeholder="Busque por Nome, Cargo ou Área..." autocomplete="off" enterkeyhint="search">
+        <button type="button" id="clear-btn" class="icon-btn clear-btn" aria-label="Limpar busca" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+        <button type="button" id="filter-btn" class="icon-btn filter-btn" aria-label="Filtrar por área" aria-haspopup="true" aria-expanded="false" aria-controls="filter-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/></svg>
+          <span class="filter-dot" hidden></span>
+        </button>
+
+        <div id="filter-panel" class="filter-panel" role="dialog" aria-label="Filtrar por área" hidden>
+          <div class="filter-head">
+            <p>Filtrar por área</p>
+            <span id="filter-badge" class="badge">Todas</span>
+          </div>
+          <div id="filter-options" class="filter-options" role="radiogroup" aria-label="Áreas"></div>
+        </div>
+      </div>
+      <p id="result-count" class="result-count" aria-live="polite"></p>
+      <nav id="quicknav" class="quicknav" aria-label="Ir para uma área"></nav>
+    </div>
+  </div>
+
+  <main id="directory" class="directory" tabindex="-1">
+    <div class="container" id="directory-container">
+      <p class="loader">Carregando gabinete...</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-statement">
+        <p class="footer-line">Unidos servimos,</p>
+        <p class="footer-line footer-line--muted">pelo Propósito lideramos.</p>
+      </div>
+      <div class="footer-bottom">
+        <p id="footer-copy">© 2026/2027 Gabinete Estadual da Ordem DeMolay do Estado do Ceará.</p>
+        <span class="footer-site">Gestão Unidos pelo Propósito</span>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="fab-top" class="fab-top" aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/membros.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
