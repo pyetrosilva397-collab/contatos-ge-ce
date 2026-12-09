@@ -71,3 +71,242 @@ body {
   color: var(--navy);
   background: var(--blue-light);
 }
+
+/* =================================================
+   NOVO CABEÇALHO — GE CEARÁ
+   Textos à esquerda + emblema iluminado à direita
+================================================= */
+
+/* Faixa superior branca */
+.topbar {
+  width: 100%;
+  min-height: 90px;
+  padding: 12px max(30px, calc((100% - 1350px) / 2));
+  background: #fff;
+  border-bottom: 1px solid #e7e7e7;
+}
+
+.topbar-logo img {
+  height: 58px;
+}
+
+.topbar-label {
+  color: #173d49;
+}
+
+.topbar-label i {
+  background: #c5a45e;
+}
+
+/* Área principal */
+.hero {
+  min-height: 480px;
+  background: #103b46;
+  border-bottom: 4px solid #c5a45e;
+}
+
+.hero::before {
+  opacity: .07;
+}
+
+.hero-inner {
+  position: relative;
+  width: min(1350px, calc(100% - 70px));
+  min-height: 390px;
+  padding: 65px 0;
+  grid-template-columns: minmax(0, 1fr) 430px;
+  column-gap: 50px;
+  align-content: center;
+}
+
+/* Todos os textos ficam à esquerda */
+.hero-mark,
+.eyebrow,
+.title,
+.tagline,
+.hero-stats,
+.explore-btn {
+  grid-column: 1;
+  text-align: left;
+}
+
+.hero-mark {
+  grid-row: 1;
+}
+
+.eyebrow {
+  grid-row: 2;
+}
+
+.title {
+  grid-row: 3;
+  max-width: 750px;
+  font-family: var(--font);
+  font-size: clamp(48px, 5vw, 68px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -2.5px;
+}
+
+.title-muted {
+  color: #dfc58a;
+  font-style: normal;
+}
+
+.tagline {
+  grid-row: 4;
+  max-width: 550px;
+  margin-top: 19px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.hero-stats {
+  grid-row: 5;
+}
+
+.explore-btn {
+  grid-row: 6;
+}
+
+/* Emblema grande à direita */
+.hero-logo {
+  position: relative;
+  z-index: 2;
+  grid-column: 2;
+  grid-row: 1 / span 6;
+  justify-self: center;
+  align-self: center;
+  width: 330px;
+  height: 330px;
+  padding: 0;
+  object-fit: contain;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  filter:
+    drop-shadow(0 0 9px rgba(255, 255, 255, .13))
+    drop-shadow(0 0 24px rgba(220, 184, 104, .35));
+}
+
+/* Brilho dourado atrás do emblema */
+.hero-inner::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: 215px;
+  width: 390px;
+  height: 390px;
+  border-radius: 50%;
+  transform: translate(50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(224, 190, 112, .27) 0%,
+    rgba(197, 164, 94, .15) 32%,
+    rgba(197, 164, 94, .05) 55%,
+    transparent 72%
+  );
+  filter: blur(15px);
+  pointer-events: none;
+}
+
+/* Identificação inferior */
+.hero-bottom {
+  padding-left: max(30px, calc((100% - 1350px) / 2));
+  padding-right: max(30px, calc((100% - 1350px) / 2));
+  color: rgba(255,255,255,.65);
+}
+
+/* Ajustes para telas médias */
+@media (max-width: 800px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr) 260px;
+    column-gap: 20px;
+  }
+
+  .hero-logo {
+    width: 230px;
+    height: 230px;
+  }
+
+  .hero-inner::after {
+    right: 130px;
+    width: 290px;
+    height: 290px;
+  }
+
+  .title {
+    font-size: 48px;
+  }
+}
+
+/* Ajustes para celulares */
+@media (max-width: 560px) {
+  .topbar {
+    min-height: 72px;
+    padding: 10px 15px;
+  }
+
+  .topbar-logo img {
+    height: 45px;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .hero-inner {
+    width: calc(100% - 36px);
+    min-height: auto;
+    padding: 38px 0 45px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-logo {
+    order: -1;
+    align-self: center;
+    width: 205px;
+    height: 205px;
+    margin-bottom: 30px;
+  }
+
+  .hero-inner::after {
+    top: 125px;
+    right: 50%;
+    width: 250px;
+    height: 250px;
+    transform: translate(50%, -50%);
+  }
+
+  .hero-mark,
+  .eyebrow,
+  .title,
+  .tagline,
+  .hero-stats,
+  .explore-btn {
+    width: 100%;
+    text-align: left;
+  }
+
+  .hero-mark {
+    font-size: 8px;
+  }
+
+  .title {
+    font-size: clamp(39px, 11vw, 52px);
+    letter-spacing: -1.5px;
+  }
+
+  .tagline {
+    font-size: 12px;
+  }
+
+  .hero-bottom {
+    position: relative;
+    padding: 12px 18px;
+  }
+}
