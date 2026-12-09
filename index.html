@@ -4,44 +4,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#103B46">
+  <meta name="theme-color" content="#003366">
+
   <title>Contatos · Gabinete Estadual DeMolay Ceará</title>
-  <meta name="description" content="Diretório de contatos oficiais do Gabinete Estadual da Ordem DeMolay do Ceará.">
+
+  <meta
+    name="description"
+    content="Diretório de contatos oficiais do Gabinete Estadual da Ordem DeMolay do Ceará."
+  >
 
   <link rel="icon" type="image/webp" href="assets/emblema.webp">
   <link rel="apple-touch-icon" href="assets/emblema.webp">
 
   <meta property="og:title" content="Contatos · Gabinete Estadual DeMolay Ceará">
-  <meta property="og:description" content="Diretório oficial — Gestão Unidos pelo Propósito 2026/2027.">
+  <meta
+    property="og:description"
+    content="Diretório oficial — Gestão Unidos pelo Propósito 2026/2027."
+  >
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/emblema.webp">
 
+  <!-- FONTES -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- CSS NA RAIZ DO REPOSITÓRIO -->
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 
 <body>
-  <a class="skip-link" href="#directory">Pular para os contatos</a>
 
+  <a class="skip-link" href="#directory">
+    Pular para os contatos
+  </a>
+
+  <!-- CABEÇALHO -->
   <header class="hero">
+
     <div class="topbar">
-      <a class="topbar-logo" href="#directory" aria-label="Ir para os contatos">
-        <img src="assets/emblema.webp" alt="Emblema do Gabinete Estadual DeMolay Ceará">
+
+      <a
+        class="topbar-logo"
+        href="#directory"
+        aria-label="Ir para os contatos"
+      >
+        <img
+          src="assets/emblema.webp"
+          alt="Emblema do Gabinete Estadual DeMolay Ceará"
+        >
       </a>
 
       <span class="topbar-label">
         <i></i>
         GABINETE ESTADUAL · CEARÁ
       </span>
+
     </div>
 
     <div class="hero-inner">
 
       <div class="hero-content">
+
         <p class="eyebrow" id="eyebrow">
           ORDEM DeMOLAY · GESTÃO 2026/2027
         </p>
@@ -56,6 +86,7 @@
         </p>
 
         <div class="hero-stats" aria-hidden="true">
+
           <span class="stat">
             <b id="stat-contatos">0</b>
             <small>CONTATOS</small>
@@ -67,25 +98,32 @@
             <b id="stat-areas">0</b>
             <small>ÁREAS DE ATUAÇÃO</small>
           </span>
+
         </div>
 
         <a href="#directory" class="explore-btn">
           EXPLORAR DIRETÓRIO
+
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 5v14M5 12l7 7 7-7"/>
           </svg>
         </a>
+
       </div>
 
+      <!-- EMBLEMA -->
       <div class="hero-emblem">
+
         <div class="emblem-glow"></div>
         <div class="emblem-ring"></div>
+
         <img
           id="logo"
           class="hero-logo"
           src="assets/emblema.webp"
           alt="Emblema do Gabinete Estadual DeMolay Ceará"
         >
+
       </div>
 
     </div>
@@ -94,20 +132,30 @@
       <span>UNIDOS PELO PROPÓSITO</span>
       <span>CEARÁ · BRASIL</span>
     </div>
+
   </header>
 
+  <!-- ÁREA DE BUSCA -->
   <div id="controls-sentinel" aria-hidden="true"></div>
 
   <div id="controls" class="controls">
+
     <div class="controls-surface">
 
       <div class="search-wrap">
-        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+
+        <svg
+          class="search-icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
           <circle cx="11" cy="11" r="7"/>
           <path d="m20 20-3.5-3.5"/>
         </svg>
 
-        <label for="search" class="sr-only">Buscar contatos</label>
+        <label for="search" class="sr-only">
+          Buscar contatos
+        </label>
 
         <input
           type="search"
@@ -117,6 +165,7 @@
           enterkeyhint="search"
         >
 
+        <!-- LIMPAR BUSCA -->
         <button
           type="button"
           id="clear-btn"
@@ -129,6 +178,7 @@
           </svg>
         </button>
 
+        <!-- FILTRO -->
         <button
           type="button"
           id="filter-btn"
@@ -141,9 +191,11 @@
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/>
           </svg>
+
           <span class="filter-dot" hidden></span>
         </button>
 
+        <!-- PAINEL DE FILTROS -->
         <div
           id="filter-panel"
           class="filter-panel"
@@ -151,6 +203,7 @@
           aria-label="Filtrar por área"
           hidden
         >
+
           <div class="filter-head">
             <p>Filtrar por área</p>
             <span id="filter-badge" class="badge">Todas</span>
@@ -162,11 +215,19 @@
             role="radiogroup"
             aria-label="Áreas"
           ></div>
+
         </div>
+
       </div>
 
-      <p id="result-count" class="result-count" aria-live="polite"></p>
+      <!-- CONTAGEM -->
+      <p
+        id="result-count"
+        class="result-count"
+        aria-live="polite"
+      ></p>
 
+      <!-- NAVEGAÇÃO RÁPIDA -->
       <nav
         id="quicknav"
         class="quicknav"
@@ -174,25 +235,46 @@
       ></nav>
 
     </div>
+
   </div>
 
-  <main id="directory" class="directory" tabindex="-1">
-    <div class="container" id="directory-container">
-      <p class="loader">Carregando gabinete...</p>
+  <!-- DIRETÓRIO -->
+  <main
+    id="directory"
+    class="directory"
+    tabindex="-1"
+  >
+
+    <div
+      class="container"
+      id="directory-container"
+    >
+      <p class="loader">
+        Carregando gabinete...
+      </p>
     </div>
+
   </main>
 
+  <!-- RODAPÉ -->
   <footer class="footer">
+
     <div class="container footer-inner">
 
       <div class="footer-statement">
-        <p class="footer-line">Unidos servimos,</p>
+
+        <p class="footer-line">
+          Unidos servimos,
+        </p>
+
         <p class="footer-line footer-line--muted">
           pelo Propósito lideramos.
         </p>
+
       </div>
 
       <div class="footer-bottom">
+
         <p id="footer-copy">
           © 2026/2027 Gabinete Estadual da Ordem DeMolay do Estado do Ceará.
         </p>
@@ -200,11 +282,14 @@
         <span class="footer-site">
           Gestão Unidos pelo Propósito
         </span>
+
       </div>
 
     </div>
+
   </footer>
 
+  <!-- VOLTAR AO TOPO -->
   <button
     type="button"
     id="fab-top"
@@ -216,9 +301,17 @@
     </svg>
   </button>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <!-- NOTIFICAÇÕES -->
+  <div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite"
+  ></div>
 
+  <!-- ARQUIVOS JAVASCRIPT -->
   <script src="data/membros.js"></script>
   <script src="js/app.js"></script>
+
 </body>
 </html>
