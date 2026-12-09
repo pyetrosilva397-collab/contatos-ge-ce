@@ -1,11 +1,9 @@
 
 /* =====================================================
-   DIRETÓRIO DE CONTATOS
    GABINETE ESTADUAL DEMOLAY CEARÁ
    GESTÃO UNIDOS PELO PROPÓSITO 2026/2027
+   IDENTIDADE: AZUL-MARINHO, DOURADO E BRANCO
 ===================================================== */
-
-/* IDENTIDADE VISUAL */
 
 :root {
   --azul: #003366;
@@ -20,8 +18,8 @@
   --fundo: #F4F7FA;
   --texto: #172B40;
   --texto-suave: #68798A;
-
   --borda: #E1E8EF;
+
   --sombra: 0 12px 35px rgba(0, 38, 77, .08);
 
   --fonte: "Manrope", "Segoe UI", Arial, sans-serif;
@@ -112,18 +110,17 @@ a {
   background:
     linear-gradient(
       115deg,
-      transparent 0 49.8%,
+      transparent 49.8%,
       rgba(255,255,255,.025) 50%,
       transparent 50.2%
     ),
     linear-gradient(
       65deg,
-      transparent 0 49.8%,
+      transparent 49.8%,
       rgba(255,255,255,.025) 50%,
       transparent 50.2%
     );
   background-size: 95px 95px;
-  opacity: .8;
 }
 
 .hero::after {
@@ -185,7 +182,7 @@ a {
   box-shadow: 0 0 0 5px rgba(197,164,94,.13);
 }
 
-/* CONTEÚDO PRINCIPAL DO CABEÇALHO */
+/* CONTEÚDO DO CABEÇALHO */
 
 .hero-inner {
   position: relative;
@@ -242,7 +239,7 @@ a {
   letter-spacing: .02em;
 }
 
-/* NÚMEROS DO CABEÇALHO */
+/* ESTATÍSTICAS */
 
 .hero-stats {
   display: flex;
@@ -294,6 +291,14 @@ a {
   transition: .25s ease;
 }
 
+.explore-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
 .explore-btn:hover {
   background: var(--dourado);
   border-color: var(--dourado);
@@ -314,6 +319,7 @@ a {
 .hero-logo {
   position: relative;
   z-index: 2;
+  display: block;
   width: min(330px, 85%);
   max-height: 350px;
   object-fit: contain;
@@ -354,7 +360,7 @@ a {
 }
 
 /* =====================================================
-   ÁREA DE BUSCA E FILTROS
+   BUSCA E FILTROS
 ===================================================== */
 
 #controls-sentinel {
@@ -549,7 +555,7 @@ a {
   font-size: 10px;
 }
 
-/* ATALHOS DE CATEGORIA */
+/* NAVEGAÇÃO RÁPIDA */
 
 .quicknav {
   display: flex;
@@ -657,7 +663,7 @@ a {
   text-transform: uppercase;
 }
 
-/* GRADE DE CONTATOS */
+/* GRADE */
 
 .grid {
   display: grid;
@@ -807,7 +813,7 @@ a {
   color: var(--azul);
 }
 
-/* AÇÕES */
+/* BOTÕES DOS CARTÕES */
 
 .card-actions {
   display: flex;
@@ -866,7 +872,7 @@ a {
   font-size: 11px;
 }
 
-/* DESTAQUE DE BUSCA */
+/* DESTAQUE DA BUSCA */
 
 mark {
   padding: 0 2px;
@@ -974,7 +980,7 @@ mark {
 }
 
 /* =====================================================
-   BOTÃO VOLTAR AO TOPO
+   VOLTAR AO TOPO
 ===================================================== */
 
 .fab-top {
@@ -1012,7 +1018,7 @@ mark {
   transform: translateY(0);
 }
 
-/* AVISO DE AÇÃO */
+/* AVISOS */
 
 .toast {
   position: fixed;
@@ -1037,9 +1043,7 @@ mark {
   transform: translate(-50%, 0);
 }
 
-/* =====================================================
-   ANIMAÇÕES
-===================================================== */
+/* ANIMAÇÕES */
 
 @keyframes card-in {
   from {
