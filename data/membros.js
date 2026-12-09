@@ -1,8 +1,9 @@
+
 /*
- * Dados do Gabinete Estadual — DeMolay Ceará
+ * Gabinete Estadual da Ordem DeMolay do Ceará
  * Gestão Unidos pelo Propósito 2026/2027
- * Os contatos estão organizados na ordem das áreas definida para o diretório.
  */
+
 const MEMBROS = [
   {
     nome: "Salomão Freitas Torres de Melo",
@@ -151,51 +152,54 @@ const MEMBROS = [
     telefone: "(88) 9645-0751",
     digitos: "8896450751",
   },
+
+  /* Mestres Conselheiros Regionais */
+
   {
     nome: "João Kalleb Luna da Silva",
-    cargo: "Mestre Conselheiro Regional",
+    cargo: "Mestre Conselheiro Regional — 1ª Região",
     area: "Mestres Conselheiros Regionais",
     telefone: "(85) 8124-1385",
     digitos: "8581241385",
   },
   {
     nome: "Tiago Renan Uchôa",
-    cargo: "Mestre Conselheiro Regional",
+    cargo: "Mestre Conselheiro Regional — 2ª Região",
     area: "Mestres Conselheiros Regionais",
     telefone: "(88) 9848-4150",
     digitos: "8898484150",
   },
   {
     nome: "Pyêtro Silva Santana",
-    cargo: "Mestre Conselheiro Regional da 3ª Região",
+    cargo: "Mestre Conselheiro Regional — 3ª Região",
     area: "Mestres Conselheiros Regionais",
     telefone: "(88) 9717-7363",
     digitos: "8897177363",
   },
   {
     nome: "Davi Nikadson Ridla",
-    cargo: "Mestre Conselheiro Regional",
+    cargo: "Mestre Conselheiro Regional — 4ª Região",
     area: "Mestres Conselheiros Regionais",
     telefone: "(88) 8818-2969",
     digitos: "8888182969",
   },
   {
     nome: "Rômulo Eduardo Cardeal Chaves Maia",
-    cargo: "Mestre Conselheiro Regional",
+    cargo: "Mestre Conselheiro Regional — 5ª Região",
     area: "Mestres Conselheiros Regionais",
     telefone: "(88) 9748-2945",
     digitos: "8897482945",
   },
   {
     nome: "Murilo Enzo Rodrigues Pinto",
-    cargo: "Mestre Conselheiro Regional",
+    cargo: "Mestre Conselheiro Regional — 6ª Região",
     area: "Mestres Conselheiros Regionais",
     telefone: "(88) 8843-9347",
     digitos: "8888439347",
   },
   {
     nome: "Ian Oliveira de Lima",
-    cargo: "Mestre Conselheiro Regional",
+    cargo: "Mestre Conselheiro Regional — 7ª Região",
     area: "Mestres Conselheiros Regionais",
     telefone: "(88) 9938-0543",
     digitos: "8899380543",
