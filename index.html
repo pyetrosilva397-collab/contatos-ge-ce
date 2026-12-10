@@ -6,99 +6,119 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#001329">
-  <meta name="description" content="Diretório de contatos do Gabinete Estadual da Ordem DeMolay do Ceará — Gestão Unidos pelo Propósito 2026/2027.">
-  <title>Contatos · Gabinete Estadual DeMolay Ceará</title>
+  <meta name="description" content="Diretório de contatos do Gabinete Estadual da Ordem DeMolay do Ceará.">
+  <title>Contatos | Gabinete Estadual DeMolay Ceará</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="CSS/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
+
   <header class="hero" id="topo">
-    <div class="hero-glow hero-glow--one"></div>
-    <div class="hero-glow hero-glow--two"></div>
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-line"></span> ORDEM DeMOLAY · CEARÁ</div>
-        <p class="hero-kicker">Gestão 2026/2027</p>
-        <h1>Gabinete<br><span>Estadual</span></h1>
-        <p class="hero-subtitle">Unidos pelo Propósito.</p>
-        <p class="hero-description">Diretório oficial de contatos da equipe estadual e das lideranças regionais.</p>
-        <a class="explore-btn" href="#diretorio">
-          <span>Explorar contatos</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-        </a>
-      </div>
-      <div class="hero-emblem-wrap">
-        <div class="emblem-ring"></div>
-        <img src="ativos/emblema.webp" alt="Emblema do Gabinete Estadual DeMolay Ceará" class="hero-emblem" id="logo">
-        <span class="emblem-caption">GABINETE ESTADUAL · CE</span>
-      </div>
-      <div class="hero-bottom">
-        <div class="hero-stat">
-          <strong id="stat-contatos">28</strong>
-          <span>CONTATOS</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="hero-stat">
-          <strong id="stat-areas">11</strong>
-          <span>ÁREAS</span>
-        </div>
-        <div class="hero-bottom-note">Liderança, serviço e propósito.</div>
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">GE <span>·</span> CEARÁ</div>
+        <div class="topbar-label">ORDEM DeMOLAY</div>
       </div>
     </div>
+
+    <div class="hero-inner">
+      <div class="hero-content">
+        <p class="eyebrow">GABINETE ESTADUAL · CEARÁ</p>
+        <p class="gestao">GESTÃO 2026/2027</p>
+
+        <h1>Unidos pelo<br><strong>Propósito.</strong></h1>
+
+        <p class="tagline">Unidos servimos, pelo Propósito lideramos.</p>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <strong id="stat-contatos">28</strong>
+            <span>CONTATOS</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <strong id="stat-areas">11</strong>
+            <span>ÁREAS</span>
+          </div>
+        </div>
+
+        <a href="#diretorio" class="explore-btn">
+          Acessar diretório <span>↓</span>
+        </a>
+      </div>
+
+      <div class="hero-emblem">
+        <div class="emblem-ring"></div>
+        <img src="./assets/emblema.webp" alt="Emblema do Gabinete Estadual" class="hero-logo">
+      </div>
+    </div>
+
+    <div class="hero-bottom"></div>
   </header>
 
   <main id="diretorio">
-    <section class="controls" id="controls">
-      <div class="controls-inner">
-        <div class="controls-heading">
+    <section class="controls-section">
+      <div class="container">
+
+        <div class="directory-heading">
           <div>
-            <span class="section-overline">LOCALIZE UMA LIDERANÇA</span>
+            <span class="section-overline">ENCONTRE QUEM VOCÊ PROCURA</span>
             <h2>Diretório de contatos</h2>
           </div>
-          <span class="result-count" id="result-count">Carregando contatos...</span>
+          <span id="result-count">Carregando contatos...</span>
         </div>
 
-        <div class="search-row">
-          <label class="search-box" for="search">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-            <input type="search" id="search" placeholder="Buscar por nome, cargo, região ou telefone..." autocomplete="off">
-            <button type="button" id="clear-btn" class="clear-btn" aria-label="Limpar busca" hidden>×</button>
+        <div class="controls-surface">
+          <label class="search-wrap">
+            <span class="search-icon">⌕</span>
+            <input
+              type="search"
+              id="search"
+              placeholder="Buscar por nome, cargo, região ou telefone..."
+              autocomplete="off"
+              aria-label="Buscar contatos"
+            >
+            <button id="clear-btn" class="clear-btn" type="button" aria-label="Limpar busca" hidden>×</button>
           </label>
-          <button type="button" class="filter-btn" id="filter-btn" aria-expanded="false" aria-controls="filter-panel">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"/></svg>
+
+          <button id="filter-btn" class="filter-btn" type="button" aria-expanded="false">
             <span>Filtrar</span>
-            <span class="filter-badge" id="filter-badge" hidden>0</span>
+            <span class="filter-arrow">⌄</span>
+            <span id="filter-badge" class="filter-badge" hidden>0</span>
           </button>
         </div>
 
-        <div class="filter-panel" id="filter-panel" hidden>
-          <div class="filter-panel-head">
+        <div id="filter-panel" class="filter-panel" hidden>
+          <div class="filter-heading">
             <strong>Filtrar por área</strong>
-            <button type="button" id="reset-filters">Limpar filtros</button>
+            <button id="reset-filters" type="button">Limpar filtros</button>
           </div>
-          <div class="filter-options" id="filter-options"></div>
+          <div id="filter-options" class="filter-options"></div>
         </div>
 
-        <div class="quicknav" id="quicknav" aria-label="Navegação por áreas"></div>
+        <nav id="quicknav" class="quicknav" aria-label="Navegação por áreas"></nav>
       </div>
     </section>
 
-    <section class="directory-wrap">
-      <div class="directory-intro">
-        <span class="section-overline">EQUIPE ESTADUAL</span>
-        <p>Encontre rapidamente quem você procura. Use a busca ou navegue pelas áreas do Gabinete.</p>
-      </div>
-      <div id="directory-container" class="directory-container">
-        <div class="loading-state">Carregando diretório...</div>
-      </div>
-      <div id="empty-state" class="empty-state" hidden>
-        <span class="empty-icon">⌕</span>
-        <h3>Nenhum contato encontrado</h3>
-        <p>Tente outro nome, cargo ou área.</p>
-        <button type="button" id="empty-reset">Limpar busca e filtros</button>
+    <section class="directory-section">
+      <div class="container">
+        <div class="directory-intro">
+          <span class="section-overline">EQUIPE ESTADUAL</span>
+          <p>Encontre os responsáveis por cada área do Gabinete Estadual e entre em contato diretamente.</p>
+        </div>
+
+        <div id="directory-container"></div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-symbol">⌕</div>
+          <h3>Nenhum contato encontrado</h3>
+          <p>Tente buscar por outro nome, cargo ou área.</p>
+          <button id="empty-reset" type="button">Limpar busca e filtros</button>
+        </div>
       </div>
     </section>
   </main>
@@ -106,26 +126,26 @@
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <img src="ativos/emblema.webp" alt="" class="footer-emblem">
+        <img src="./assets/emblema.webp" alt="" class="footer-logo">
         <div>
           <strong>GABINETE ESTADUAL</strong>
           <span>ORDEM DeMOLAY · CEARÁ</span>
         </div>
       </div>
-      <p class="footer-statement">Unidos pelo Propósito.</p>
+
+      <p class="footer-phrase">Unidos servimos, pelo Propósito lideramos.</p>
+
       <div class="footer-bottom">
-        <span id="footer-copy">Gestão 2026/2027 · Gabinete Estadual da Ordem DeMolay do Ceará</span>
-        <a href="#topo" class="footer-top">Voltar ao topo ↑</a>
+        <span>Gestão Unidos pelo Propósito · 2026/2027</span>
+        <a href="#topo">Voltar ao topo ↑</a>
       </div>
     </div>
   </footer>
 
-  <button type="button" class="fab-top" id="fab-top" aria-label="Voltar ao topo">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
-  </button>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button id="fab-top" class="fab-top" type="button" aria-label="Voltar ao topo">↑</button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="dados/membros.js"></script>
-  <script src="js/app.js"></script>
+  <script src="./data/membros.js"></script>
+  <script src="./js/app.js"></script>
 </body>
 </html>
