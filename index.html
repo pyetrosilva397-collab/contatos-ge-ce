@@ -15,25 +15,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- FOLHA DE ESTILO -->
-  <link rel="stylesheet" href="CSS/estilo.css?v=6">
+  <link rel="stylesheet" href="CSS/style.css?v=8">
 </head>
 
 <body>
 
-  <!-- CABEÇALHO PRINCIPAL -->
+  <!-- CABEÇALHO -->
   <header class="hero">
 
     <div class="topbar">
       <div class="topbar-inner">
-
-        <div class="topbar-logo">
-          GE <span>·</span> CEARÁ
-        </div>
-
-        <div class="topbar-label">
-          GABINETE ESTADUAL DA ORDEM DeMOLAY
-        </div>
-
+        <div class="topbar-logo">GE <span>·</span> CEARÁ</div>
+        <div class="topbar-label">GABINETE ESTADUAL DA ORDEM DeMOLAY</div>
       </div>
     </div>
 
@@ -76,9 +69,8 @@
 
       </div>
 
-      <!-- EMBLEMA DO GABINETE -->
+      <!-- EMBLEMA -->
       <div class="hero-emblem">
-
         <div class="emblem-glow"></div>
         <div class="emblem-ring"></div>
 
@@ -88,7 +80,6 @@
           id="logo"
           class="hero-logo"
         >
-
       </div>
 
     </div>
@@ -98,7 +89,7 @@
   </header>
 
 
-  <!-- ÁREA DE PESQUISA E FILTROS -->
+  <!-- PESQUISA E FILTROS -->
   <section class="controls-section">
 
     <div class="container">
@@ -142,18 +133,15 @@
 
         </div>
 
-
         <!-- PAINEL DE FILTROS -->
         <div id="filter-panel" class="filter-panel">
 
           <div class="filter-heading">
-
             <strong>Filtrar por área</strong>
 
             <button id="reset-filter" type="button">
               Limpar
             </button>
-
           </div>
 
           <div id="filter-options" class="filter-options"></div>
@@ -162,20 +150,13 @@
 
       </div>
 
-
-      <!-- CONTAGEM DOS RESULTADOS -->
+      <!-- RESULTADOS -->
       <div class="results-row">
-
-        <span id="result-count">
-          Exibindo todos os contatos
-        </span>
-
+        <span id="result-count">Exibindo todos os contatos</span>
         <span id="filter-badge" class="filter-badge"></span>
-
       </div>
 
-
-      <!-- NAVEGAÇÃO RÁPIDA -->
+      <!-- NAVEGAÇÃO POR ÁREAS -->
       <nav
         id="quicknav"
         class="quicknav"
@@ -187,13 +168,11 @@
   </section>
 
 
-  <!-- DIRETÓRIO DE CONTATOS -->
+  <!-- DIRETÓRIO -->
   <main id="directory" class="directory">
 
     <div id="directory-container" class="container">
-
       <!-- Os contatos são carregados pelo JavaScript. -->
-
     </div>
 
   </main>
@@ -227,7 +206,7 @@
   </footer>
 
 
-  <!-- BOTÃO VOLTAR AO TOPO -->
+  <!-- VOLTAR AO TOPO -->
   <button
     id="fab-top"
     class="fab-top"
@@ -238,16 +217,14 @@
   </button>
 
 
-  <!-- MENSAGENS DE AVISO -->
+  <!-- AVISOS -->
   <div id="toast" class="toast"></div>
 
 
-  <!-- ARQUIVOS JAVASCRIPT -->
-
-  <!-- Dados dos contatos -->
+  <!-- DADOS DOS CONTATOS -->
   <script src="dados/membros.js"></script>
 
-  <!-- Funcionamento do diretório -->
+  <!-- FUNCIONALIDADES DO DIRETÓRIO -->
   <script src="js/app.js"></script>
 
 </body>
