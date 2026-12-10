@@ -7,7 +7,7 @@ const CONFIG = {
   areaDestaque: "Mestres Conselheiros Estaduais"
 };
 
-const $ = (selector) => document.querySelector(selector);
+const $ = (seletor) => document.querySelector(seletor);
 
 let membros = [];
 let areas = [];
@@ -15,13 +15,17 @@ let filtrosAtivos = new Set();
 let termoBusca = "";
 let toastTimer;
 
-const soDigitos = (valor) => String(valor || "").replace(/\D/g, "");
+function soDigitos(valor) {
+  return String(valor || "").replace(/\D/g, "");
+}
 
-const normalizar = (valor) => String(valor || "")
-  .normalize("NFD")
-  .replace(/[\u0300-\u036f]/g, "")
-  .toLowerCase()
-  .trim();
+function normalizar(valor) {
+  return String(valor || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
 
 function escapar(valor) {
   return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
@@ -71,21 +75,23 @@ function prepararMembros() {
   areas = [...new Set(membros.map(membro => membro.area))];
 }
 
-function toast(mensagem) {
+function mostrarToast(mensagem) {
   const elemento = $("#toast");
+
   elemento.textContent = mensagem;
   elemento.classList.add("is-visible");
 
   clearTimeout(toastTimer);
+
   toastTimer = setTimeout(() => {
     elemento.classList.remove("is-visible");
-  }, 2200);
+  }, 2300);
 }
 
 async function copiarTelefone(numero) {
   try {
     await navigator.clipboard.writeText(numero);
-    toast("Telefone copiado!");
+    mostrarToast("Telefone copiado!");
   } catch {
     const campo = document.createElement("textarea");
     campo.value = numero;
@@ -93,7 +99,7 @@ async function copiarTelefone(numero) {
     campo.select();
     document.execCommand("copy");
     campo.remove();
-    toast("Telefone copiado!");
+    mostrarToast("Telefone copiado!");
   }
 }
 
@@ -127,7 +133,7 @@ function salvarContato(membro) {
   link.remove();
   URL.revokeObjectURL(url);
 
-  toast("Contato preparado para salvar.");
+  mostrarToast("Contato preparado para salvar.");
 }
 
 function destacar(texto, busca) {
@@ -147,49 +153,66 @@ function destacar(texto, busca) {
   );
 }
 
-function cardHTML(membro) {
-  const destaque = membro.area === CONFIG.areaDestaque;
-  const classe = destaque ? "card card--featured" : "card";
-  const telefone = membro.digitos;
-  const telefoneExibido = membro.telefone || "Telefone não informado";
-
-  const iconeWhatsApp = `
+function iconeWhatsApp() {
+  return `
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M20.5 11.8a8.6 8.6 0 0 1-12.7 7.5L3 20.5l1.3-4.6A8.6 8.6 0 1 1 20.5 11.8Z"/>
       <path d="M8.2 7.8c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.8 1.9c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4-.1.6.5.9 1.3 1.7 2.2 2.2.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.8.9"/>
-    </svg>`;
+    </svg>
+  `;
+}
+
+function criarCard(membro) {
+  const destaque = membro.area === CONFIG.areaDestaque;
+  const classe = destaque ? "card card--featured" : "card";
 
   return `
     <article class="${classe}">
-      <div class="card-cargo">${destacar(membro.cargo, termoBusca)}</div>
-      <h3 class="card-nome">${destacar(membro.nome, termoBusca)}</h3>
-
-      <div class="card-phone">
-        <span class="num">${escapar(telefoneExibido)}</span>
-        ${telefone ? `
-          <button class="copy-btn" type="button"
-            data-action="copy" data-id="${membro.id}">
-            Copiar
-          </button>` : ""}
+      <div class="card-cargo">
+        ${destacar(membro.cargo, termoBusca)}
       </div>
 
-      ${telefone ? `
+      <h3 class="card-nome">
+        ${destacar(membro.nome, termoBusca)}
+      </h3>
+
+      <div class="card-phone">
+        <span class="num">${escapar(membro.telefone || "Telefone não informado")}</span>
+
+        ${membro.digitos ? `
+          <button
+            class="copy-btn"
+            type="button"
+            data-action="copy"
+            data-id="${membro.id}">
+            COPIAR
+          </button>
+        ` : ""}
+      </div>
+
+      ${membro.digitos ? `
         <div class="card-actions">
-          <a class="btn btn-wa"
-             href="https://wa.me/${CONFIG.ddi}${escapar(telefone)}"
-             target="_blank" rel="noopener noreferrer">
-            ${iconeWhatsApp}
-            <span>WhatsApp</span>
+          <a
+            class="btn btn-wa"
+            href="https://wa.me/${CONFIG.ddi}${escapar(membro.digitos)}"
+            target="_blank"
+            rel="noopener noreferrer">
+            ${iconeWhatsApp()}
+            WHATSAPP
           </a>
 
-          <a class="btn btn-call"
-             href="tel:+${CONFIG.ddi}${escapar(telefone)}">
-            <span>Ligar</span>
+          <a
+            class="btn btn-call"
+            href="tel:+${CONFIG.ddi}${escapar(membro.digitos)}">
+            LIGAR
           </a>
 
-          <button class="btn btn-save" type="button"
-            data-action="save" data-id="${membro.id}">
-            <span>Salvar contato</span>
+          <button
+            class="btn btn-save"
+            type="button"
+            data-action="save"
+            data-id="${membro.id}">
+            SALVAR CONTATO
           </button>
         </div>
       ` : ""}
@@ -207,15 +230,18 @@ function membroVisivel(membro) {
   return correspondeBusca && correspondeArea;
 }
 
-function renderQuicknav() {
+function renderizarNavegacao() {
   $("#quicknav").innerHTML = areas.map((area, indice) => `
-    <a href="#area-${indice}">${escapar(area)}</a>
+    <a href="#area-${indice}">
+      ${escapar(area)}
+    </a>
   `).join("");
 }
 
-function renderFiltros() {
+function renderizarFiltros() {
   $("#filter-options").innerHTML = areas.map(area => `
-    <button type="button"
+    <button
+      type="button"
       class="filter-option ${filtrosAtivos.has(area) ? "is-active" : ""}"
       data-filter="${escapar(area)}"
       aria-pressed="${filtrosAtivos.has(area)}">
@@ -224,16 +250,17 @@ function renderFiltros() {
   `).join("");
 
   const badge = $("#filter-badge");
+
   badge.hidden = filtrosAtivos.size === 0;
   badge.textContent = filtrosAtivos.size;
 }
 
-function renderDiretorio() {
+function renderizarDiretorio() {
   const container = $("#directory-container");
   const visiveis = membros.filter(membroVisivel);
 
   $("#result-count").textContent =
-    `${visiveis.length} de ${membros.length} contatos`;
+    `${visiveis.length} DE ${membros.length} CONTATOS`;
 
   $("#empty-state").hidden = visiveis.length > 0;
   container.hidden = visiveis.length === 0;
@@ -249,16 +276,20 @@ function renderDiretorio() {
     return `
       <section class="section" id="area-${indice}">
         <div class="section-head">
-          <span class="section-index">${String(indice + 1).padStart(2, "0")}</span>
+          <span class="section-index">
+            ${String(indice + 1).padStart(2, "0")}
+          </span>
+
           <div class="section-title-wrap">
-            <span class="section-eyebrow">Gabinete Estadual · Ceará</span>
+            <span class="section-eyebrow">GABINETE ESTADUAL · CEARÁ</span>
             <h2 class="section-title">${escapar(area)}</h2>
           </div>
+
           <span class="section-line"></span>
         </div>
 
-        <div class="grid ${area === CONFIG.areaDestaque ? "grid--featured" : ""}">
-          ${lista.map(cardHTML).join("")}
+        <div class="grid">
+          ${lista.map(criarCard).join("")}
         </div>
       </section>
     `;
@@ -266,17 +297,20 @@ function renderDiretorio() {
 }
 
 function atualizar() {
-  renderFiltros();
-  renderDiretorio();
+  renderizarFiltros();
+  renderizarDiretorio();
+
   $("#clear-btn").hidden = !termoBusca;
 }
 
 function limparTudo() {
   termoBusca = "";
   filtrosAtivos.clear();
+
   $("#search").value = "";
   $("#filter-panel").hidden = true;
   $("#filter-btn").setAttribute("aria-expanded", "false");
+
   atualizar();
 }
 
@@ -325,7 +359,10 @@ function configurarEventos() {
     const botao = evento.target.closest("[data-action]");
     if (!botao) return;
 
-    const membro = membros.find(item => item.id === botao.dataset.id);
+    const membro = membros.find(
+      item => item.id === botao.dataset.id
+    );
+
     if (!membro) return;
 
     if (botao.dataset.action === "copy") {
@@ -342,8 +379,32 @@ function configurarEventos() {
   });
 
   window.addEventListener("scroll", () => {
-    $("#fab-top").classList.toggle("is-shown", window.scrollY > 400);
+    $("#fab-top").classList.toggle(
+      "is-shown",
+      window.scrollY > 400
+    );
   }, { passive: true });
+
+  const menuToggle = $("#menu-toggle");
+  const menu = $("#main-nav");
+
+  menuToggle.addEventListener("click", () => {
+    const aberto = menu.classList.toggle("is-open");
+
+    menuToggle.setAttribute("aria-expanded", String(aberto));
+    menuToggle.setAttribute(
+      "aria-label",
+      aberto ? "Fechar menu" : "Abrir menu"
+    );
+  });
+
+  menu.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      menu.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Abrir menu");
+    });
+  });
 }
 
 function iniciar() {
@@ -352,9 +413,13 @@ function iniciar() {
   $("#stat-contatos").textContent = membros.length;
   $("#stat-areas").textContent = areas.length;
 
-  renderQuicknav();
+  renderizarNavegacao();
   atualizar();
   configurarEventos();
+
+  if (membros.length === 0) {
+    $("#result-count").textContent = "Nenhum contato cadastrado";
+  }
 }
 
 document.addEventListener("DOMContentLoaded", iniciar);
