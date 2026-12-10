@@ -3,9 +3,10 @@
 }
 
 :root {
-  --navy: #081a33;
-  --navy-2: #102746;
-  --navy-3: #18375d;
+  --navy: #001d39;
+  --navy-2: #082b4d;
+  --navy-3: #123b61;
+
   --gold: #b99a59;
   --gold-light: #dfca96;
 
@@ -14,6 +15,10 @@
   --ink: #202b3b;
   --muted: #7b8490;
   --line: #e6e3dc;
+
+  --green: #28794c;
+  --shadow: 0 12px 32px rgba(0, 29, 57, 0.055);
+}
 
   --green: #28794c;
   --shadow: 0 12px 32px rgba(10, 27, 53, 0.055);
