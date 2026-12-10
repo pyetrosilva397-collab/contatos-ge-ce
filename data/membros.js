@@ -1,17 +1,13 @@
-
 /*
  * DIRETÓRIO DE CONTATOS
  * Gabinete Estadual da Ordem DeMolay do Ceará
  * Gestão Unidos pelo Propósito 2026/2027
  *
- * Para atualizar um contato, altere os campos:
+ * Para atualizar um contato, altere:
  * nome, cargo, area, telefone e digitos.
  *
  * telefone: número formatado para exibição.
  * digitos: DDD + número, somente números.
- *
- * Se o telefone não estiver preenchido, os botões
- * de WhatsApp, ligação e cópia não serão exibidos.
  */
 
 const MEMBROS = [
