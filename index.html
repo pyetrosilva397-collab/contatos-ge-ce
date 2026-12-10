@@ -5,144 +5,213 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#001329">
-  <meta name="description" content="Diretório de contatos do Gabinete Estadual da Ordem DeMolay do Ceará.">
+  <meta name="theme-color" content="#030E2B">
+  <meta name="description" content="Diretório de contatos do Gabinete Estadual da Ordem DeMolay do Ceará — Gestão Unidos pelo Propósito 2026/2027.">
+
   <title>Contatos | Gabinete Estadual DeMolay Ceará</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./css/style.css">
 </head>
+
 <body>
+  <header class="site-header" id="topo">
+    <div class="header-inner">
+      <a class="brand" href="#topo" aria-label="Gabinete Estadual DeMolay Ceará">
+        <img src="./assets/emblema.webp" alt="Emblema Unidos pelo Propósito">
+        <span class="brand-text">
+          <strong>GABINETE ESTADUAL</strong>
+          <small>ORDEM DeMOLAY · CEARÁ · 26/27</small>
+        </span>
+      </a>
 
-  <header class="hero" id="topo">
-    <div class="topbar">
-      <div class="topbar-inner">
-        <div class="brand">GE <span>·</span> CEARÁ</div>
-        <div class="topbar-label">ORDEM DeMOLAY</div>
-      </div>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav">
+        <a href="#topo" class="nav-link active">Início</a>
+        <a href="#diretorio" class="nav-link">Diretório</a>
+        <a href="#areas" class="nav-link">Áreas</a>
+        <a href="#contatos-regionais" class="nav-link">Regiões</a>
+      </nav>
+
+      <a class="header-contact" href="#diretorio">FALE COM O GE <span>↗</span></a>
     </div>
-
-    <div class="hero-inner">
-      <div class="hero-content">
-        <p class="eyebrow">GABINETE ESTADUAL · CEARÁ</p>
-        <p class="gestao">GESTÃO 2026/2027</p>
-
-        <h1>Unidos pelo<br><strong>Propósito.</strong></h1>
-
-        <p class="tagline">Unidos servimos, pelo Propósito lideramos.</p>
-
-        <div class="hero-stats">
-          <div class="stat">
-            <strong id="stat-contatos">28</strong>
-            <span>CONTATOS</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat">
-            <strong id="stat-areas">11</strong>
-            <span>ÁREAS</span>
-          </div>
-        </div>
-
-        <a href="#diretorio" class="explore-btn">
-          Acessar diretório <span>↓</span>
-        </a>
-      </div>
-
-      <div class="hero-emblem">
-        <div class="emblem-ring"></div>
-        <img src="./assets/emblema.webp" alt="Emblema do Gabinete Estadual" class="hero-logo">
-      </div>
-    </div>
-
-    <div class="hero-bottom"></div>
   </header>
 
-  <main id="diretorio">
-    <section class="controls-section">
-      <div class="container">
+  <main>
+    <section class="hero">
+      <div class="hero-grid"></div>
+      <div class="hero-glow"></div>
 
-        <div class="directory-heading">
-          <div>
-            <span class="section-overline">ENCONTRE QUEM VOCÊ PROCURA</span>
-            <h2>Diretório de contatos</h2>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="hero-status">
+            <span class="status-dot"></span>
+            GESTÃO 2026 / 2027 · UNIDOS PELO PROPÓSITO
           </div>
-          <span id="result-count">Carregando contatos...</span>
+
+          <p class="hero-overline">GABINETE ESTADUAL</p>
+
+          <h1>
+            UNIDOS<br>
+            PELO<br>
+            <span>PROPÓSITO.</span>
+          </h1>
+
+          <div class="hero-motto">
+            <span></span>
+            <strong>LIDERAR POR PRINCÍPIOS</strong>
+          </div>
+
+          <p class="hero-description">
+            Diretório oficial de contatos do Gabinete Estadual da Ordem DeMolay do Ceará.
+            Encontre nossas lideranças estaduais e regionais.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#diretorio" class="button button-primary">
+              ACESSAR CONTATOS <span>→</span>
+            </a>
+            <a href="#areas" class="button button-outline">
+              CONHECER AS ÁREAS
+            </a>
+          </div>
+
+          <div class="hero-numbers">
+            <div>
+              <strong id="stat-contatos">28</strong>
+              <span>CONTATOS</span>
+            </div>
+            <i></i>
+            <div>
+              <strong id="stat-areas">11</strong>
+              <span>ÁREAS</span>
+            </div>
+          </div>
         </div>
 
-        <div class="controls-surface">
-          <label class="search-wrap">
-            <span class="search-icon">⌕</span>
+        <div class="hero-art">
+          <div class="art-circle art-circle-one"></div>
+          <div class="art-circle art-circle-two"></div>
+          <div class="art-cross"></div>
+          <img src="./assets/emblema.webp" alt="Emblema da gestão Unidos pelo Propósito" class="hero-emblem">
+          <div class="art-caption">
+            <span>EST.</span>
+            <strong>ORDEM DeMOLAY</strong>
+            <span>CEARÁ · 2026/2027</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-bottom-line">
+        <span>UNIDOS PELO PROPÓSITO</span>
+        <span>GABINETE ESTADUAL · CEARÁ</span>
+      </div>
+    </section>
+
+    <section class="directory-section" id="diretorio">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">CENTRAL DE CONTATOS</span>
+            <h2>ENCONTRE UMA <span>LIDERANÇA.</span></h2>
+          </div>
+          <p>
+            Acesse os contatos dos responsáveis pelas áreas do Gabinete Estadual
+            e das lideranças regionais.
+          </p>
+        </div>
+
+        <div class="search-panel">
+          <label class="search-box" for="search">
+            <span class="search-symbol">⌕</span>
             <input
               type="search"
               id="search"
               placeholder="Buscar por nome, cargo, região ou telefone..."
               autocomplete="off"
-              aria-label="Buscar contatos"
             >
-            <button id="clear-btn" class="clear-btn" type="button" aria-label="Limpar busca" hidden>×</button>
+            <button type="button" id="clear-btn" aria-label="Limpar busca" hidden>×</button>
           </label>
 
-          <button id="filter-btn" class="filter-btn" type="button" aria-expanded="false">
-            <span>Filtrar</span>
-            <span class="filter-arrow">⌄</span>
-            <span id="filter-badge" class="filter-badge" hidden>0</span>
+          <button type="button" class="filter-button" id="filter-btn" aria-expanded="false" aria-controls="filter-panel">
+            <span>FILTRAR</span>
+            <span class="filter-chevron">⌄</span>
+            <span class="filter-count" id="filter-badge" hidden>0</span>
           </button>
         </div>
 
-        <div id="filter-panel" class="filter-panel" hidden>
-          <div class="filter-heading">
-            <strong>Filtrar por área</strong>
-            <button id="reset-filters" type="button">Limpar filtros</button>
+        <div class="filter-panel" id="filter-panel" hidden>
+          <div class="filter-panel-top">
+            <strong>FILTRAR POR ÁREA</strong>
+            <button type="button" id="reset-filters">LIMPAR FILTROS</button>
           </div>
-          <div id="filter-options" class="filter-options"></div>
+          <div class="filter-options" id="filter-options"></div>
         </div>
 
-        <nav id="quicknav" class="quicknav" aria-label="Navegação por áreas"></nav>
+        <div class="directory-meta">
+          <span id="result-count">Carregando contatos...</span>
+          <span class="meta-line"></span>
+          <span>GESTÃO 2026/2027</span>
+        </div>
+
+        <nav class="area-nav" id="quicknav" aria-label="Navegação pelas áreas"></nav>
+
+        <div id="directory-container" class="directory-container"></div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <span>⌕</span>
+          <h3>NENHUM CONTATO ENCONTRADO</h3>
+          <p>Experimente outro nome, cargo ou área.</p>
+          <button type="button" id="empty-reset">LIMPAR BUSCA</button>
+        </div>
       </div>
     </section>
 
-    <section class="directory-section">
-      <div class="container">
-        <div class="directory-intro">
-          <span class="section-overline">EQUIPE ESTADUAL</span>
-          <p>Encontre os responsáveis por cada área do Gabinete Estadual e entre em contato diretamente.</p>
+    <section class="areas-strip" id="areas">
+      <div class="container areas-strip-inner">
+        <div>
+          <span class="section-kicker">NOSSA ORGANIZAÇÃO</span>
+          <h2>UMA GESTÃO.<br><span>VÁRIAS FRENTES.</span></h2>
         </div>
-
-        <div id="directory-container"></div>
-
-        <div id="empty-state" class="empty-state" hidden>
-          <div class="empty-symbol">⌕</div>
-          <h3>Nenhum contato encontrado</h3>
-          <p>Tente buscar por outro nome, cargo ou área.</p>
-          <button id="empty-reset" type="button">Limpar busca e filtros</button>
-        </div>
+        <p>
+          Cada área tem um papel fundamental na construção de uma gestão
+          presente, organizada e comprometida com a Ordem DeMolay cearense.
+        </p>
+        <a href="#diretorio" class="text-link">LOCALIZAR UMA ÁREA <span>↗</span></a>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <img src="./assets/emblema.webp" alt="" class="footer-logo">
-        <div>
-          <strong>GABINETE ESTADUAL</strong>
-          <span>ORDEM DeMOLAY · CEARÁ</span>
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <img src="./assets/emblema.webp" alt="Emblema Unidos pelo Propósito">
+          <div>
+            <strong>GABINETE ESTADUAL</strong>
+            <span>ORDEM DEMOLAY · CEARÁ</span>
+          </div>
         </div>
+
+        <p>UNIDOS PELO<br><strong>PROPÓSITO.</strong></p>
+
+        <a href="#topo" class="footer-top">VOLTAR AO TOPO ↑</a>
       </div>
 
-      <p class="footer-phrase">Unidos servimos, pelo Propósito lideramos.</p>
-
       <div class="footer-bottom">
-        <span>Gestão Unidos pelo Propósito · 2026/2027</span>
-        <a href="#topo">Voltar ao topo ↑</a>
+        <span>GESTÃO 2026/2027 · UNIDOS PELO PROPÓSITO</span>
+        <span>GABINETE ESTADUAL DA ORDEM DeMOLAY DO CEARÁ</span>
       </div>
     </div>
   </footer>
 
-  <button id="fab-top" class="fab-top" type="button" aria-label="Voltar ao topo">↑</button>
+  <button type="button" id="fab-top" class="fab-top" aria-label="Voltar ao topo">↑</button>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="./data/membros.js"></script>
