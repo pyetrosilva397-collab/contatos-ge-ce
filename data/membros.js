@@ -1,5 +1,5 @@
 
-const MEMBROS = [
+window.MEMBROS = [
   {
     nome: "Salomão Freitas Torres de Melo",
     cargo: "Mestre Conselheiro Estadual",
