@@ -11,18 +11,15 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- FOLHA DE ESTILO -->
-  <link rel="stylesheet" href="CSS/style.css?v=8">
+  <!-- Caminho correto do CSS -->
+  <link rel="stylesheet" href="CSS/style.css?v=5">
 </head>
 
 <body>
 
-  <!-- CABEÇALHO -->
   <header class="hero">
-
     <div class="topbar">
       <div class="topbar-inner">
         <div class="topbar-logo">GE <span>·</span> CEARÁ</div>
@@ -31,12 +28,8 @@
     </div>
 
     <div class="hero-inner">
-
       <div class="hero-content">
-
-        <p class="eyebrow" id="eyebrow">
-          GABINETE ESTADUAL · CEARÁ
-        </p>
+        <p class="eyebrow" id="eyebrow">GABINETE ESTADUAL · CEARÁ</p>
 
         <h1 class="title">
           <span id="title">Unidos pelo</span>
@@ -48,7 +41,6 @@
         </p>
 
         <div class="hero-stats">
-
           <div class="stat">
             <strong id="stat-contatos">28</strong>
             <span>CONTATOS</span>
@@ -60,20 +52,18 @@
             <strong id="stat-areas">10</strong>
             <span>ÁREAS</span>
           </div>
-
         </div>
 
         <a href="#directory" class="explore-btn">
           Acessar diretório <span>↓</span>
         </a>
-
       </div>
 
-      <!-- EMBLEMA -->
       <div class="hero-emblem">
         <div class="emblem-glow"></div>
         <div class="emblem-ring"></div>
 
+        <!-- Caminho correto do emblema -->
         <img
           src="ativos/emblema.webp"
           alt="Emblema do Gabinete Estadual"
@@ -81,25 +71,18 @@
           class="hero-logo"
         >
       </div>
-
     </div>
 
     <div class="hero-bottom"></div>
-
   </header>
 
-
-  <!-- PESQUISA E FILTROS -->
   <section class="controls-section">
-
     <div class="container">
 
       <div class="controls" id="controls">
-
         <div class="controls-surface">
 
           <div class="search-wrap">
-
             <span class="search-icon">⌕</span>
 
             <input
@@ -113,18 +96,13 @@
               id="clear-btn"
               class="clear-btn"
               aria-label="Limpar pesquisa"
-              type="button"
-            >
-              ×
-            </button>
-
+            >×</button>
           </div>
 
           <button
             id="filter-btn"
             class="filter-btn"
             aria-expanded="false"
-            type="button"
           >
             <span>Filtrar</span>
             <span class="filter-dot"></span>
@@ -133,30 +111,21 @@
 
         </div>
 
-        <!-- PAINEL DE FILTROS -->
         <div id="filter-panel" class="filter-panel">
-
           <div class="filter-heading">
             <strong>Filtrar por área</strong>
-
-            <button id="reset-filter" type="button">
-              Limpar
-            </button>
+            <button id="reset-filter" type="button">Limpar</button>
           </div>
 
           <div id="filter-options" class="filter-options"></div>
-
         </div>
-
       </div>
 
-      <!-- RESULTADOS -->
       <div class="results-row">
         <span id="result-count">Exibindo todos os contatos</span>
         <span id="filter-badge" class="filter-badge"></span>
       </div>
 
-      <!-- NAVEGAÇÃO POR ÁREAS -->
       <nav
         id="quicknav"
         class="quicknav"
@@ -164,23 +133,15 @@
       ></nav>
 
     </div>
-
   </section>
 
-
-  <!-- DIRETÓRIO -->
   <main id="directory" class="directory">
-
     <div id="directory-container" class="container">
       <!-- Os contatos são carregados pelo JavaScript. -->
     </div>
-
   </main>
 
-
-  <!-- RODAPÉ -->
   <footer class="footer">
-
     <div class="footer-inner">
 
       <p class="footer-statement">
@@ -202,29 +163,20 @@
       </p>
 
     </div>
-
   </footer>
 
-
-  <!-- VOLTAR AO TOPO -->
   <button
     id="fab-top"
     class="fab-top"
     aria-label="Voltar ao topo"
-    type="button"
   >
     ↑
   </button>
 
-
-  <!-- AVISOS -->
   <div id="toast" class="toast"></div>
 
-
-  <!-- DADOS DOS CONTATOS -->
+  <!-- Caminhos corretos dos arquivos JavaScript -->
   <script src="dados/membros.js"></script>
-
-  <!-- FUNCIONALIDADES DO DIRETÓRIO -->
   <script src="js/app.js"></script>
 
 </body>
