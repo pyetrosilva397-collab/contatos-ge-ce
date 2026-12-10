@@ -1,207 +1,249 @@
 
 /*
+ * DIRETÓRIO DE CONTATOS
  * Gabinete Estadual da Ordem DeMolay do Ceará
  * Gestão Unidos pelo Propósito 2026/2027
+ *
+ * Para atualizar um contato, altere os campos:
+ * nome, cargo, area, telefone e digitos.
+ *
+ * telefone: número formatado para exibição.
+ * digitos: DDD + número, somente números.
+ *
+ * Se o telefone não estiver preenchido, os botões
+ * de WhatsApp, ligação e cópia não serão exibidos.
  */
 
 const MEMBROS = [
+
+  // MESTRES CONSELHEIROS ESTADUAIS
+
   {
     nome: "Salomão Freitas Torres de Melo",
     cargo: "Mestre Conselheiro Estadual",
     area: "Mestres Conselheiros Estaduais",
-    telefone: "(88) 8127-1269",
-    digitos: "8881271269",
+    telefone: "",
+    digitos: ""
   },
   {
     nome: "Enzo Hariel Ferreira Gaspar",
     cargo: "Mestre Conselheiro Estadual Adjunto",
     area: "Mestres Conselheiros Estaduais",
-    telefone: "(88) 9799-7491",
-    digitos: "8897997491",
+    telefone: "",
+    digitos: ""
   },
+
+  // SECRETARIA GERAL
+
   {
     nome: "Erick de Oliveira Moura",
     cargo: "Secretário Geral",
-    area: "Secretário Geral",
-    telefone: "(88) 9708-0342",
-    digitos: "8897080342",
+    area: "Secretaria Geral",
+    telefone: "",
+    digitos: ""
   },
+
+  // SECRETARIA DE PROJETOS
+
   {
     nome: "Davi Alves Moreira",
     cargo: "Secretário de Projetos",
-    area: "Secretários de Projetos",
-    telefone: "(88) 9718-5427",
-    digitos: "8897185427",
+    area: "Secretaria de Projetos",
+    telefone: "",
+    digitos: ""
   },
   {
     nome: "João Manoel Viana Vasconcelos",
     cargo: "Secretário de Projetos",
-    area: "Secretários de Projetos",
-    telefone: "(88) 8149-5593",
-    digitos: "8881495593",
+    area: "Secretaria de Projetos",
+    telefone: "",
+    digitos: ""
   },
+
+  // SECRETARIA DE RITUALÍSTICA
+
   {
     nome: "Iuly Kaik Carvalho de Oliveira",
     cargo: "Secretário de Ritualística",
-    area: "Secretários de Ritualística",
-    telefone: "(88) 92158-1232",
-    digitos: "88921581232",
+    area: "Secretaria de Ritualística",
+    telefone: "",
+    digitos: ""
   },
   {
     nome: "José Enzo Soares Rosa de Carvalho",
     cargo: "Secretário de Ritualística",
-    area: "Secretários de Ritualística",
-    telefone: "(88) 8169-6218",
-    digitos: "8881696218",
+    area: "Secretaria de Ritualística",
+    telefone: "",
+    digitos: ""
   },
+
+  // ORGANIZAÇÕES AFILIADAS
+
   {
     nome: "Gabriel Leite Medeiros",
     cargo: "Secretário de Organizações Afiliadas",
-    area: "Secretários de Organizações Afiliadas",
-    telefone: "(88) 8185-0656",
-    digitos: "8881850656",
+    area: "Organizações Afiliadas",
+    telefone: "",
+    digitos: ""
   },
   {
     nome: "Pedro Cauã Mota Sales",
     cargo: "Secretário de Organizações Afiliadas",
-    area: "Secretários de Organizações Afiliadas",
-    telefone: "(85) 9634-5334",
-    digitos: "8596345334",
+    area: "Organizações Afiliadas",
+    telefone: "",
+    digitos: ""
   },
+
+  // AÇÃO SOCIAL
+
   {
     nome: "Ayslan de Araújo Ferreira",
     cargo: "Secretário de Ação Social",
-    area: "Secretários de Ação Social",
-    telefone: "(88) 9279-8770",
-    digitos: "8892798770",
+    area: "Ação Social",
+    telefone: "",
+    digitos: ""
   },
   {
     nome: "João Felipe Freitas Melo",
     cargo: "Secretário de Ação Social",
-    area: "Secretários de Ação Social",
-    telefone: "(88) 9694-4516",
-    digitos: "8896944516",
+    area: "Ação Social",
+    telefone: "",
+    digitos: ""
   },
+
+  // COMUNICAÇÃO E MARKETING
+
   {
     nome: "Erick Sousa das Virgens",
     cargo: "Secretário de Comunicação e Marketing",
-    area: "Secretários de Comunicação e Marketing",
-    telefone: "(88) 8848-0652",
-    digitos: "8888480652",
+    area: "Comunicação e Marketing",
+    telefone: "",
+    digitos: ""
   },
   {
     nome: "Ibrahim de Matos Souza",
     cargo: "Secretário de Comunicação e Marketing",
-    area: "Secretários de Comunicação e Marketing",
-    telefone: "(88) 9714-8948",
-    digitos: "8897148948",
+    area: "Comunicação e Marketing",
+    telefone: "",
+    digitos: ""
   },
   {
     nome: "João Pedro Ferreira Dias",
     cargo: "Secretário de Comunicação e Marketing",
-    area: "Secretários de Comunicação e Marketing",
-    telefone: "(88) 8882-5809",
-    digitos: "8888825809",
+    area: "Comunicação e Marketing",
+    telefone: "",
+    digitos: ""
   },
   {
     nome: "Wallace de Araújo Lima",
     cargo: "Secretário de Comunicação e Marketing",
-    area: "Secretários de Comunicação e Marketing",
-    telefone: "(88) 8178-8667",
-    digitos: "8881788667",
+    area: "Comunicação e Marketing",
+    telefone: "",
+    digitos: ""
   },
+
+  // ADMINISTRAÇÃO DE OURO
+
   {
     nome: "José Jocélio da Silva Oliveira",
     cargo: "Coordenador da ADM de Ouro",
-    area: "Coordenadores da ADM de Ouro",
-    telefone: "(88) 9236-6150",
-    digitos: "8892366150",
+    area: "ADM de Ouro",
+    telefone: "",
+    digitos: ""
   },
   {
     nome: "Mario Henrique da Silva Araújo",
     cargo: "Coordenador da ADM de Ouro",
-    area: "Coordenadores da ADM de Ouro",
-    telefone: "(88) 9688-0108",
-    digitos: "8896880108",
+    area: "ADM de Ouro",
+    telefone: "",
+    digitos: ""
   },
+
+  // CERTIFICADO DE REFERÊNCIA ESTADUAL
+
   {
     nome: "Antônio Carlos da Silva Prudente",
     cargo: "Coordenador dos CREs",
-    area: "Coordenadores dos CREs",
-    telefone: "(88) 8227-2644",
-    digitos: "8882272644",
+    area: "Certificado de Referência Estadual",
+    telefone: "",
+    digitos: ""
   },
   {
     nome: "Kauã da Silva Moreira de Moura",
     cargo: "Coordenador dos CREs",
-    area: "Coordenadores dos CREs",
-    telefone: "(88) 9996-7353",
-    digitos: "8899967353",
+    area: "Certificado de Referência Estadual",
+    telefone: "",
+    digitos: ""
   },
+
+  // CAMPANHAS NACIONAIS
+
   {
     nome: "Gabriel Silva Oliveira",
     cargo: "Assessor das Campanhas Nacionais",
-    area: "Assessores das Campanhas Nacionais",
-    telefone: "(88) 9660-2319",
-    digitos: "8896602319",
+    area: "Campanhas Nacionais",
+    telefone: "",
+    digitos: ""
   },
   {
     nome: "Kalil Gonçalves Figueirôa",
     cargo: "Assessor das Campanhas Nacionais",
-    area: "Assessores das Campanhas Nacionais",
-    telefone: "(88) 9645-0751",
-    digitos: "8896450751",
+    area: "Campanhas Nacionais",
+    telefone: "",
+    digitos: ""
   },
 
-  /* Mestres Conselheiros Regionais */
+  // MESTRES CONSELHEIROS REGIONAIS
+  // Mantidos ao final do diretório.
 
   {
     nome: "João Kalleb Luna da Silva",
     cargo: "Mestre Conselheiro Regional — 1ª Região",
     area: "Mestres Conselheiros Regionais",
-    telefone: "(85) 8124-1385",
-    digitos: "8581241385",
+    telefone: "",
+    digitos: ""
   },
   {
     nome: "Tiago Renan Uchôa",
     cargo: "Mestre Conselheiro Regional — 2ª Região",
     area: "Mestres Conselheiros Regionais",
-    telefone: "(88) 9848-4150",
-    digitos: "8898484150",
+    telefone: "",
+    digitos: ""
   },
   {
     nome: "Pyêtro Silva Santana",
     cargo: "Mestre Conselheiro Regional — 3ª Região",
     area: "Mestres Conselheiros Regionais",
-    telefone: "(88) 9717-7363",
-    digitos: "8897177363",
+    telefone: "",
+    digitos: ""
   },
   {
     nome: "Davi Nikadson Ridla",
     cargo: "Mestre Conselheiro Regional — 4ª Região",
     area: "Mestres Conselheiros Regionais",
-    telefone: "(88) 8818-2969",
-    digitos: "8888182969",
+    telefone: "",
+    digitos: ""
   },
   {
     nome: "Rômulo Eduardo Cardeal Chaves Maia",
     cargo: "Mestre Conselheiro Regional — 5ª Região",
     area: "Mestres Conselheiros Regionais",
-    telefone: "(88) 9748-2945",
-    digitos: "8897482945",
+    telefone: "",
+    digitos: ""
   },
   {
     nome: "Murilo Enzo Rodrigues Pinto",
     cargo: "Mestre Conselheiro Regional — 6ª Região",
     area: "Mestres Conselheiros Regionais",
-    telefone: "(88) 8843-9347",
-    digitos: "8888439347",
+    telefone: "",
+    digitos: ""
   },
   {
     nome: "Ian Oliveira de Lima",
     cargo: "Mestre Conselheiro Regional — 7ª Região",
     area: "Mestres Conselheiros Regionais",
-    telefone: "(88) 9938-0543",
-    digitos: "8899380543",
-  },
+    telefone: "",
+    digitos: ""
+  }
+
 ];
