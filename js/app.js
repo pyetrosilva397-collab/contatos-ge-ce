@@ -1,13 +1,13 @@
 
 "use strict";
 
+const $ = (selector) => document.querySelector(selector);
+
 const CONFIG = {
   ddi: "55",
   organizacao: "Gabinete Estadual da Ordem DeMolay do Ceará",
   areaDestaque: "Mestres Conselheiros Estaduais"
 };
-
-const $ = (seletor) => document.querySelector(seletor);
 
 let membros = [];
 let areas = [];
@@ -15,16 +15,16 @@ let filtrosAtivos = new Set();
 let termoBusca = "";
 let toastTimer;
 
-function soDigitos(valor) {
-  return String(valor || "").replace(/\D/g, "");
-}
-
 function normalizar(valor) {
   return String(valor || "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .trim();
+}
+
+function soDigitos(valor) {
+  return String(valor || "").replace(/\D/g, "");
 }
 
 function escapar(valor) {
@@ -38,21 +38,23 @@ function escapar(valor) {
 }
 
 function formatarTelefone(valor) {
-  const digitos = soDigitos(valor);
+  const numero = soDigitos(valor);
 
-  if (digitos.length === 11) {
-    return `(${digitos.slice(0, 2)}) ${digitos.slice(2, 7)}-${digitos.slice(7)}`;
+  if (numero.length === 11) {
+    return `(${numero.slice(0, 2)}) ${numero.slice(2, 7)}-${numero.slice(7)}`;
   }
 
-  if (digitos.length === 10) {
-    return `(${digitos.slice(0, 2)}) ${digitos.slice(2, 6)}-${digitos.slice(6)}`;
+  if (numero.length === 10) {
+    return `(${numero.slice(0, 2)}) ${numero.slice(2, 6)}-${numero.slice(6)}`;
   }
 
   return valor || "";
 }
 
 function prepararMembros() {
-  const fonte = Array.isArray(window.MEMBROS) ? window.MEMBROS : [];
+  const fonte = Array.isArray(window.MEMBROS)
+    ? window.MEMBROS
+    : [];
 
   membros = fonte.map((membro, indice) => {
     const digitos = soDigitos(membro.digitos || membro.telefone);
@@ -60,8 +62,8 @@ function prepararMembros() {
     return {
       ...membro,
       id: `contato-${indice + 1}`,
-      telefone: formatarTelefone(membro.telefone || digitos),
       digitos,
+      telefone: formatarTelefone(membro.telefone || digitos),
       busca: normalizar([
         membro.nome,
         membro.cargo,
@@ -88,13 +90,13 @@ function mostrarToast(mensagem) {
   }, 2300);
 }
 
-async function copiarTelefone(numero) {
+async function copiarTexto(texto) {
   try {
-    await navigator.clipboard.writeText(numero);
+    await navigator.clipboard.writeText(texto);
     mostrarToast("Telefone copiado!");
   } catch {
     const campo = document.createElement("textarea");
-    campo.value = numero;
+    campo.value = texto;
     document.body.appendChild(campo);
     campo.select();
     document.execCommand("copy");
@@ -104,7 +106,7 @@ async function copiarTelefone(numero) {
 }
 
 function salvarContato(membro) {
-  const vcard = [
+  const conteudo = [
     "BEGIN:VCARD",
     "VERSION:3.0",
     `FN:${membro.nome}`,
@@ -114,7 +116,7 @@ function salvarContato(membro) {
     "END:VCARD"
   ].join("\r\n");
 
-  const arquivo = new Blob([vcard], {
+  const arquivo = new Blob([conteudo], {
     type: "text/vcard;charset=utf-8"
   });
 
@@ -131,14 +133,14 @@ function salvarContato(membro) {
   document.body.appendChild(link);
   link.click();
   link.remove();
-  URL.revokeObjectURL(url);
 
-  mostrarToast("Contato preparado para salvar.");
+  URL.revokeObjectURL(url);
+  mostrarToast("Arquivo do contato gerado!");
 }
 
 function destacar(texto, busca) {
   const seguro = escapar(texto);
-  const termos = busca.trim().split(/\s+/).filter(Boolean);
+  const termos = normalizar(busca).split(/\s+/).filter(Boolean);
 
   if (!termos.length) return seguro;
 
@@ -164,10 +166,10 @@ function iconeWhatsApp() {
 
 function criarCard(membro) {
   const destaque = membro.area === CONFIG.areaDestaque;
-  const classe = destaque ? "card card--featured" : "card";
 
   return `
-    <article class="${classe}">
+    <article class="card ${destaque ? "card--featured" : ""}">
+
       <div class="card-cargo">
         ${destacar(membro.cargo, termoBusca)}
       </div>
@@ -177,45 +179,44 @@ function criarCard(membro) {
       </h3>
 
       <div class="card-phone">
-        <span class="num">${escapar(membro.telefone || "Telefone não informado")}</span>
+        <span class="num">${escapar(membro.telefone)}</span>
 
-        ${membro.digitos ? `
-          <button
-            class="copy-btn"
-            type="button"
-            data-action="copy"
-            data-id="${membro.id}">
-            COPIAR
-          </button>
-        ` : ""}
+        <button
+          class="copy-btn"
+          type="button"
+          data-action="copy"
+          data-id="${membro.id}">
+          COPIAR
+        </button>
       </div>
 
-      ${membro.digitos ? `
-        <div class="card-actions">
-          <a
-            class="btn btn-wa"
-            href="https://wa.me/${CONFIG.ddi}${escapar(membro.digitos)}"
-            target="_blank"
-            rel="noopener noreferrer">
-            ${iconeWhatsApp()}
-            WHATSAPP
-          </a>
+      <div class="card-actions">
 
-          <a
-            class="btn btn-call"
-            href="tel:+${CONFIG.ddi}${escapar(membro.digitos)}">
-            LIGAR
-          </a>
+        <a
+          class="btn btn-wa"
+          href="https://wa.me/${CONFIG.ddi}${escapar(membro.digitos)}"
+          target="_blank"
+          rel="noopener noreferrer">
+          ${iconeWhatsApp()}
+          WHATSAPP
+        </a>
 
-          <button
-            class="btn btn-save"
-            type="button"
-            data-action="save"
-            data-id="${membro.id}">
-            SALVAR CONTATO
-          </button>
-        </div>
-      ` : ""}
+        <a
+          class="btn btn-call"
+          href="tel:+${CONFIG.ddi}${escapar(membro.digitos)}">
+          LIGAR
+        </a>
+
+        <button
+          class="btn btn-save"
+          type="button"
+          data-action="save"
+          data-id="${membro.id}">
+          SALVAR CONTATO
+        </button>
+
+      </div>
+
     </article>
   `;
 }
@@ -250,7 +251,6 @@ function renderizarFiltros() {
   `).join("");
 
   const badge = $("#filter-badge");
-
   badge.hidden = filtrosAtivos.size === 0;
   badge.textContent = filtrosAtivos.size;
 }
@@ -260,7 +260,7 @@ function renderizarDiretorio() {
   const visiveis = membros.filter(membroVisivel);
 
   $("#result-count").textContent =
-    `${visiveis.length} DE ${membros.length} CONTATOS`;
+    `${visiveis.length} CONTATOS ENCONTRADOS`;
 
   $("#empty-state").hidden = visiveis.length > 0;
   container.hidden = visiveis.length === 0;
@@ -271,26 +271,38 @@ function renderizarDiretorio() {
 
   container.innerHTML = areasVisiveis.map(area => {
     const indice = areas.indexOf(area);
-    const lista = visiveis.filter(membro => membro.area === area);
+
+    const lista = visiveis.filter(
+      membro => membro.area === area
+    );
 
     return `
       <section class="section" id="area-${indice}">
+
         <div class="section-head">
+
           <span class="section-index">
             ${String(indice + 1).padStart(2, "0")}
           </span>
 
           <div class="section-title-wrap">
-            <span class="section-eyebrow">GABINETE ESTADUAL · CEARÁ</span>
-            <h2 class="section-title">${escapar(area)}</h2>
+            <span class="section-eyebrow">
+              GABINETE ESTADUAL · CEARÁ
+            </span>
+
+            <h2 class="section-title">
+              ${escapar(area)}
+            </h2>
           </div>
 
           <span class="section-line"></span>
+
         </div>
 
         <div class="grid">
           ${lista.map(criarCard).join("")}
         </div>
+
       </section>
     `;
   }).join("");
@@ -309,7 +321,11 @@ function limparTudo() {
 
   $("#search").value = "";
   $("#filter-panel").hidden = true;
-  $("#filter-btn").setAttribute("aria-expanded", "false");
+
+  $("#filter-btn").setAttribute(
+    "aria-expanded",
+    "false"
+  );
 
   atualizar();
 }
@@ -366,7 +382,7 @@ function configurarEventos() {
     if (!membro) return;
 
     if (botao.dataset.action === "copy") {
-      copiarTelefone(membro.telefone);
+      copiarTexto(membro.telefone);
     }
 
     if (botao.dataset.action === "save") {
@@ -375,7 +391,10 @@ function configurarEventos() {
   });
 
   $("#fab-top").addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
   });
 
   window.addEventListener("scroll", () => {
@@ -413,13 +432,17 @@ function iniciar() {
   $("#stat-contatos").textContent = membros.length;
   $("#stat-areas").textContent = areas.length;
 
+  if (membros.length === 0) {
+    $("#directory-container").innerHTML = "";
+    $("#directory-container").hidden = true;
+    $("#empty-state").hidden = false;
+    $("#result-count").textContent = "0 CONTATOS";
+    return;
+  }
+
   renderizarNavegacao();
   atualizar();
   configurarEventos();
-
-  if (membros.length === 0) {
-    $("#result-count").textContent = "Nenhum contato cadastrado";
-  }
 }
 
 document.addEventListener("DOMContentLoaded", iniciar);
