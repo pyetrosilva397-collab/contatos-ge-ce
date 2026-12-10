@@ -1,4 +1,3 @@
-
 /*
  * DIRETÓRIO DE CONTATOS
  * Gabinete Estadual da Ordem DeMolay do Ceará
@@ -59,8 +58,7 @@ function obterDigitos(membro) {
 }
 
 function telefoneValido(membro) {
-  const numero = obterDigitos(membro);
-  return numero.length >= 10;
+  return obterDigitos(membro).length >= 10;
 }
 
 function iniciais(nome) {
@@ -76,7 +74,9 @@ function iniciais(nome) {
 /* ORGANIZAÇÃO */
 
 function obterAreas() {
-  return [...new Set(membros.map(m => m.area).filter(Boolean))];
+  return [...new Set(
+    membros.map(membro => membro.area).filter(Boolean)
+  )];
 }
 
 function membrosFiltrados() {
@@ -114,13 +114,13 @@ function ordenarMembros(lista) {
   });
 }
 
-/* CARTÕES */
+/* AÇÕES DOS CARTÕES */
 
 function criarAcoes(membro) {
   if (!telefoneValido(membro)) {
     return `
       <div class="card-actions">
-        <span class="card-action" style="cursor:default">
+        <span class="card-action">
           Contato não informado
         </span>
       </div>
@@ -128,15 +128,16 @@ function criarAcoes(membro) {
   }
 
   const numero = obterDigitos(membro);
+
   const numeroWhatsApp = numero.startsWith(CONFIG.pais)
     ? numero
     : CONFIG.pais + numero;
 
   const nome = escaparHTML(membro.nome);
-  const telefone = escaparHTML(membro.telefone || numero);
 
   return `
     <div class="card-actions">
+
       <a
         class="card-action whatsapp"
         href="https://wa.me/${numeroWhatsApp}"
@@ -163,31 +164,53 @@ function criarAcoes(membro) {
       >
         Copiar número
       </button>
+
     </div>
   `;
 }
 
+/* CRIAÇÃO DOS CARTÕES */
+
 function criarCartao(membro, indice) {
   return `
-    <article class="contact-card" style="animation-delay:${Math.min(indice * 35, 350)}ms">
+    <article
+      class="contact-card"
+      style="animation-delay:${Math.min(indice * 35, 350)}ms"
+    >
+
       <div class="card-top">
-        <div class="avatar">${escaparHTML(iniciais(membro.nome))}</div>
+
+        <div class="avatar">
+          ${escaparHTML(iniciais(membro.nome))}
+        </div>
 
         <div class="card-info">
-          <h3 class="card-name">${escaparHTML(membro.nome)}</h3>
-          <p class="card-role">${escaparHTML(membro.cargo)}</p>
-          <span class="card-area">${escaparHTML(membro.area)}</span>
+
+          <h3 class="card-name">
+            ${escaparHTML(membro.nome)}
+          </h3>
+
+          <p class="card-role">
+            ${escaparHTML(membro.cargo)}
+          </p>
+
+          <span class="card-area">
+            ${escaparHTML(membro.area)}
+          </span>
+
         </div>
+
       </div>
 
       <div class="card-divider"></div>
 
       ${criarAcoes(membro)}
+
     </article>
   `;
 }
 
-/* RENDERIZAÇÃO */
+/* RENDERIZAÇÃO DO DIRETÓRIO */
 
 function renderizarDiretorio() {
   const lista = membrosFiltrados();
@@ -225,11 +248,13 @@ function renderizarDiretorio() {
 
     if (!contatos.length) return;
 
-    const id = `area-${indice}`;
+    const id = `area-${areas.indexOf(area)}`;
 
     html += `
       <section class="directory-section" id="${id}">
+
         <div class="section-heading">
+
           <span class="section-number">
             ${String(indice + 1).padStart(2, "0")}
           </span>
@@ -238,11 +263,13 @@ function renderizarDiretorio() {
             ${escaparHTML(area)}
             <span class="section-count">${contatos.length}</span>
           </h2>
+
         </div>
 
         <div class="contacts-grid">
           ${contatos.map((membro, i) => criarCartao(membro, i)).join("")}
         </div>
+
       </section>
     `;
   });
@@ -269,44 +296,38 @@ function renderizarFiltros() {
 
   elementos.filtroOpcoes.innerHTML = `
     <label class="filter-option">
+
       <input
         type="radio"
         name="area"
         value=""
         ${!areaSelecionada ? "checked" : ""}
       >
+
       Todas as áreas
+
     </label>
 
     ${areas.map(area => `
       <label class="filter-option">
+
         <input
           type="radio"
           name="area"
           value="${escaparHTML(area)}"
           ${areaSelecionada === area ? "checked" : ""}
         >
+
         ${escaparHTML(area)}
+
       </label>
     `).join("")}
   `;
 }
 
-function atualizarFiltro() {
-  const opcoes = elementos.filtroOpcoes.querySelectorAll(
-    'input[name="area"]'
-  );
-
-  opcoes.forEach(opcao => {
-    opcao.addEventListener("change", () => {
-      areaSelecionada = opcao.value;
-      renderizarFiltros();
-      renderizarDiretorio();
-
-      elementos.filtroPainel.classList.remove("open");
-      elementos.filtroBotao.setAttribute("aria-expanded", "false");
-    });
-  });
+function fecharFiltro() {
+  elementos.filtroPainel.classList.remove("open");
+  elementos.filtroBotao.setAttribute("aria-expanded", "false");
 }
 
 /* PESQUISA */
@@ -343,6 +364,7 @@ async function copiarTexto(texto) {
       await navigator.clipboard.writeText(texto);
     } else {
       const campo = document.createElement("textarea");
+
       campo.value = texto;
       campo.style.position = "fixed";
       campo.style.opacity = "0";
@@ -351,27 +373,34 @@ async function copiarTexto(texto) {
       campo.select();
 
       const sucesso = document.execCommand("copy");
+
       campo.remove();
 
-      if (!sucesso) throw new Error("Falha ao copiar");
+      if (!sucesso) {
+        throw new Error("Falha ao copiar");
+      }
     }
 
     mostrarToast("Número copiado!");
+
   } catch (erro) {
     mostrarToast("Não foi possível copiar o número.");
   }
 }
 
-/* EVENTOS */
+/* EVENTOS DA PESQUISA */
 
 elementos.busca.addEventListener("input", atualizarBusca);
 
 elementos.limpar.addEventListener("click", () => {
   elementos.busca.value = "";
   termoBusca = "";
+
   atualizarBusca();
   elementos.busca.focus();
 });
+
+/* EVENTOS DOS FILTROS */
 
 elementos.filtroBotao.addEventListener("click", () => {
   const aberto = elementos.filtroPainel.classList.toggle("open");
@@ -384,20 +413,23 @@ elementos.filtroBotao.addEventListener("click", () => {
 
 elementos.filtroLimpar.addEventListener("click", () => {
   areaSelecionada = "";
+
   renderizarFiltros();
-  atualizarFiltro();
   renderizarDiretorio();
+  fecharFiltro();
 });
 
-elementos.filtroOpcoes.addEventListener("change", atualizarFiltro);
+elementos.filtroOpcoes.addEventListener("change", event => {
+  if (event.target.name !== "area") return;
 
-elementos.diretorio.addEventListener("click", event => {
-  const botao = event.target.closest("[data-copy]");
+  areaSelecionada = event.target.value;
 
-  if (!botao) return;
-
-  copiarTexto(botao.dataset.copy);
+  renderizarFiltros();
+  renderizarDiretorio();
+  fecharFiltro();
 });
+
+/* FECHAR FILTRO AO CLICAR FORA */
 
 document.addEventListener("click", event => {
   const clicouDentro =
@@ -405,15 +437,15 @@ document.addEventListener("click", event => {
     elementos.filtroBotao.contains(event.target);
 
   if (!clicouDentro) {
-    elementos.filtroPainel.classList.remove("open");
-    elementos.filtroBotao.setAttribute("aria-expanded", "false");
+    fecharFiltro();
   }
 });
 
+/* ATALHOS DE TECLADO */
+
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
-    elementos.filtroPainel.classList.remove("open");
-    elementos.filtroBotao.setAttribute("aria-expanded", "false");
+    fecharFiltro();
   }
 
   if (
@@ -423,6 +455,16 @@ document.addEventListener("keydown", event => {
     event.preventDefault();
     elementos.busca.focus();
   }
+});
+
+/* COPIAR NÚMERO */
+
+elementos.diretorio.addEventListener("click", event => {
+  const botao = event.target.closest("[data-copy]");
+
+  if (!botao) return;
+
+  copiarTexto(botao.dataset.copy);
 });
 
 /* VOLTAR AO TOPO */
@@ -444,5 +486,4 @@ elementos.voltarTopo.addEventListener("click", () => {
 
 renderizarNavegacao();
 renderizarFiltros();
-atualizarFiltro();
 renderizarDiretorio();
