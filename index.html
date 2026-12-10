@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -10,25 +11,38 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="CSS/style.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
 
+  <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
   <header class="hero">
+
     <div class="topbar">
       <div class="topbar-inner">
-        <div class="topbar-logo">GE <span>·</span> CEARÁ</div>
-        <div class="topbar-label">GABINETE ESTADUAL DA ORDEM DeMOLAY</div>
+        <div class="topbar-logo">
+          GE <span>·</span> CEARÁ
+        </div>
+
+        <div class="topbar-label">
+          GABINETE ESTADUAL DA ORDEM DeMOLAY
+        </div>
       </div>
     </div>
 
     <div class="hero-inner">
+
       <div class="hero-content">
 
-        <p class="eyebrow">GABINETE ESTADUAL · CEARÁ</p>
+        <p class="eyebrow">
+          GABINETE ESTADUAL · CEARÁ
+        </p>
 
         <h1 class="title">
           <span>Unidos pelo</span>
@@ -40,6 +54,7 @@
         </p>
 
         <div class="hero-stats">
+
           <div class="stat">
             <strong id="stat-contatos">28</strong>
             <span>CONTATOS</span>
@@ -51,6 +66,7 @@
             <strong id="stat-areas">11</strong>
             <span>ÁREAS</span>
           </div>
+
         </div>
 
         <a href="#directory" class="explore-btn">
@@ -60,22 +76,28 @@
       </div>
 
       <div class="hero-emblem">
+
         <div class="emblem-glow"></div>
         <div class="emblem-ring"></div>
 
         <img
-          src="ativos/emblema.webp"
+          src="assets/emblema.webp"
           alt="Emblema do Gabinete Estadual"
           id="logo"
           class="hero-logo"
         >
+
       </div>
+
     </div>
 
     <div class="hero-bottom"></div>
+
   </header>
 
+
   <section class="controls-section">
+
     <div class="container">
 
       <div class="controls" id="controls">
@@ -83,6 +105,7 @@
         <div class="controls-surface">
 
           <div class="search-wrap">
+
             <span class="search-icon">⌕</span>
 
             <input
@@ -99,6 +122,7 @@
               type="button"
               aria-label="Limpar pesquisa"
             >×</button>
+
           </div>
 
           <button
@@ -115,22 +139,42 @@
 
         </div>
 
+
         <div id="filter-panel" class="filter-panel">
 
           <div class="filter-heading">
+
             <strong>Filtrar por área</strong>
-            <button id="reset-filter" type="button">Limpar</button>
+
+            <button id="reset-filter" type="button">
+              Limpar
+            </button>
+
           </div>
 
-          <div id="filter-options" class="filter-options"></div>
+          <div
+            id="filter-options"
+            class="filter-options"
+          ></div>
 
         </div>
+
       </div>
 
+
       <div class="results-row">
-        <span id="result-count">Exibindo todos os contatos</span>
-        <span id="filter-badge" class="filter-badge"></span>
+
+        <span id="result-count">
+          Exibindo todos os contatos
+        </span>
+
+        <span
+          id="filter-badge"
+          class="filter-badge"
+        ></span>
+
       </div>
+
 
       <nav
         id="quicknav"
@@ -139,13 +183,22 @@
       ></nav>
 
     </div>
+
   </section>
 
+
   <main id="directory" class="directory">
-    <div id="directory-container" class="container"></div>
+
+    <div
+      id="directory-container"
+      class="container"
+    ></div>
+
   </main>
 
+
   <footer class="footer">
+
     <div class="footer-inner">
 
       <p class="footer-statement">
@@ -167,7 +220,9 @@
       </p>
 
     </div>
+
   </footer>
+
 
   <button
     id="fab-top"
@@ -178,9 +233,18 @@
     ↑
   </button>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="dados/membros.js"></script>
+  <div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+
+  <!-- Arquivos JavaScript -->
+
+  <script src="data/membros.js"></script>
   <script src="js/app.js"></script>
 
 </body>
