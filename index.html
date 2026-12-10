@@ -11,24 +11,37 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=4">
+  <!-- CSS -->
+  <link rel="stylesheet" href="CSS/style.css?v=5">
 </head>
 
 <body>
 
+  <!-- CABEÇALHO -->
   <header class="hero">
+
     <div class="topbar">
       <div class="topbar-inner">
-        <div class="topbar-logo">GE <span>·</span> CEARÁ</div>
-        <div class="topbar-label">GABINETE ESTADUAL DA ORDEM DeMOLAY</div>
+        <div class="topbar-logo">
+          GE <span>·</span> CEARÁ
+        </div>
+
+        <div class="topbar-label">
+          GABINETE ESTADUAL DA ORDEM DeMOLAY
+        </div>
       </div>
     </div>
 
     <div class="hero-inner">
+
       <div class="hero-content">
-        <p class="eyebrow" id="eyebrow">GABINETE ESTADUAL · CEARÁ</p>
+
+        <p class="eyebrow" id="eyebrow">
+          GABINETE ESTADUAL · CEARÁ
+        </p>
 
         <h1 class="title">
           <span id="title">Unidos pelo</span>
@@ -40,80 +53,138 @@
         </p>
 
         <div class="hero-stats">
+
           <div class="stat">
             <strong id="stat-contatos">28</strong>
             <span>CONTATOS</span>
           </div>
+
           <div class="stat-divider"></div>
+
           <div class="stat">
             <strong id="stat-areas">10</strong>
             <span>ÁREAS</span>
           </div>
+
         </div>
 
         <a href="#directory" class="explore-btn">
           Acessar diretório <span>↓</span>
         </a>
+
       </div>
 
       <div class="hero-emblem">
         <div class="emblem-glow"></div>
         <div class="emblem-ring"></div>
-        <img src="assets/emblema.webp" alt="Emblema do Gabinete Estadual" id="logo" class="hero-logo">
+
+        <!-- EMBLEMA -->
+        <img
+          src="ativos/emblema.webp"
+          alt="Emblema do Gabinete Estadual"
+          id="logo"
+          class="hero-logo"
+        >
       </div>
+
     </div>
 
     <div class="hero-bottom"></div>
+
   </header>
 
+  <!-- PESQUISA E FILTROS -->
   <section class="controls-section">
+
     <div class="container">
+
       <div class="controls" id="controls">
+
         <div class="controls-surface">
+
           <div class="search-wrap">
+
             <span class="search-icon">⌕</span>
+
             <input
               type="search"
               id="search"
               placeholder="Buscar por nome, cargo ou região..."
               autocomplete="off"
             >
-            <button id="clear-btn" class="clear-btn" aria-label="Limpar pesquisa">×</button>
+
+            <button
+              id="clear-btn"
+              class="clear-btn"
+              aria-label="Limpar pesquisa"
+              type="button"
+            >
+              ×
+            </button>
+
           </div>
 
-          <button id="filter-btn" class="filter-btn" aria-expanded="false">
+          <button
+            id="filter-btn"
+            class="filter-btn"
+            aria-expanded="false"
+            type="button"
+          >
             <span>Filtrar</span>
             <span class="filter-dot"></span>
             <span class="filter-arrow">⌄</span>
           </button>
+
         </div>
 
+        <!-- PAINEL DE FILTROS -->
         <div id="filter-panel" class="filter-panel">
+
           <div class="filter-heading">
             <strong>Filtrar por área</strong>
-            <button id="reset-filter" type="button">Limpar</button>
+
+            <button id="reset-filter" type="button">
+              Limpar
+            </button>
           </div>
+
           <div id="filter-options" class="filter-options"></div>
+
         </div>
+
       </div>
 
+      <!-- RESULTADOS -->
       <div class="results-row">
         <span id="result-count">Exibindo todos os contatos</span>
         <span id="filter-badge" class="filter-badge"></span>
       </div>
 
-      <nav id="quicknav" class="quicknav" aria-label="Navegação por áreas"></nav>
+      <!-- NAVEGAÇÃO POR ÁREAS -->
+      <nav
+        id="quicknav"
+        class="quicknav"
+        aria-label="Navegação por áreas"
+      ></nav>
+
     </div>
+
   </section>
 
+  <!-- DIRETÓRIO -->
   <main id="directory" class="directory">
+
     <div id="directory-container" class="container">
       <!-- Os contatos são carregados pelo JavaScript. -->
     </div>
+
   </main>
 
+  <!-- RODAPÉ -->
   <footer class="footer">
+
     <div class="footer-inner">
+
       <p class="footer-statement">
         Unidos servimos, pelo Propósito lideramos.
       </p>
@@ -128,17 +199,29 @@
         Gestão Unidos pelo Propósito · 2026/2027
       </p>
 
-      <p class="footer-site">DIRETÓRIO INSTITUCIONAL DE CONTATOS</p>
+      <p class="footer-site">
+        DIRETÓRIO INSTITUCIONAL DE CONTATOS
+      </p>
+
     </div>
+
   </footer>
 
-  <button id="fab-top" class="fab-top" aria-label="Voltar ao topo">
+  <!-- VOLTAR AO TOPO -->
+  <button
+    id="fab-top"
+    class="fab-top"
+    aria-label="Voltar ao topo"
+    type="button"
+  >
     ↑
   </button>
 
+  <!-- AVISOS -->
   <div id="toast" class="toast"></div>
 
-  <script src="data/membros.js"></script>
+  <!-- JAVASCRIPT -->
+  <script src="dados/membros.js"></script>
   <script src="js/app.js"></script>
 
 </body>
