@@ -1,18 +1,5 @@
 
-/*
- * Diretório de contatos — Gabinete Estadual da Ordem DeMolay do Ceará
- * Gestão Unidos pelo Propósito 2026/2027
- *
- * nome      → nome completo
- * cargo     → cargo exibido no card
- * area      → seção do diretório
- * detalhe   → etiqueta opcional
- * telefone  → telefone formatado
- * digitos   → DDD + número, somente números
- */
-
 const MEMBROS = [
-  // Mestres Conselheiros Estaduais
   {
     nome: "Salomão Freitas Torres de Melo",
     cargo: "Mestre Conselheiro Estadual",
@@ -27,8 +14,6 @@ const MEMBROS = [
     telefone: "(88) 9799-7491",
     digitos: "8897997491"
   },
-
-  // Secretaria Geral
   {
     nome: "Erick de Oliveira Moura",
     cargo: "Secretário Geral",
@@ -36,8 +21,6 @@ const MEMBROS = [
     telefone: "(88) 9708-0342",
     digitos: "8897080342"
   },
-
-  // Secretaria de Projetos
   {
     nome: "Davi Alves Moreira",
     cargo: "Secretário de Projetos",
@@ -52,8 +35,6 @@ const MEMBROS = [
     telefone: "(88) 8149-5593",
     digitos: "8881495593"
   },
-
-  // Secretaria de Ritualística
   {
     nome: "Iuly Kaik Carvalho de Oliveira",
     cargo: "Secretário de Ritualística",
@@ -68,8 +49,6 @@ const MEMBROS = [
     telefone: "(88) 8169-6218",
     digitos: "8881696218"
   },
-
-  // Organizações Afiliadas
   {
     nome: "Gabriel Leite Medeiros",
     cargo: "Secretário de Organizações Afiliadas",
@@ -84,8 +63,6 @@ const MEMBROS = [
     telefone: "(85) 9634-5334",
     digitos: "8596345334"
   },
-
-  // Ação Social
   {
     nome: "Ayslan de Araújo Ferreira",
     cargo: "Secretário de Ação Social",
@@ -100,8 +77,6 @@ const MEMBROS = [
     telefone: "(88) 9694-4516",
     digitos: "8896944516"
   },
-
-  // Comunicação e Marketing
   {
     nome: "Erick Sousa das Virgens",
     cargo: "Secretário de Comunicação e Marketing",
@@ -130,8 +105,6 @@ const MEMBROS = [
     telefone: "(88) 8178-8667",
     digitos: "8881788667"
   },
-
-  // ADM de Ouro
   {
     nome: "José Jocélio da Silva Oliveira",
     cargo: "Coordenador da ADM de Ouro",
@@ -146,8 +119,6 @@ const MEMBROS = [
     telefone: "(88) 9688-0108",
     digitos: "8896880108"
   },
-
-  // Certificado de Referência Estadual
   {
     nome: "Antônio Carlos da Silva Prudente",
     cargo: "Coordenador dos CREs",
@@ -162,8 +133,6 @@ const MEMBROS = [
     telefone: "(88) 9996-7353",
     digitos: "8899967353"
   },
-
-  // Campanhas Nacionais
   {
     nome: "Gabriel Silva Oliveira",
     cargo: "Assessor das Campanhas Nacionais",
@@ -178,8 +147,6 @@ const MEMBROS = [
     telefone: "(88) 9645-0751",
     digitos: "8896450751"
   },
-
-  // Mestres Conselheiros Regionais — manter esta seção por último
   {
     nome: "João Kalleb Luna da Silva",
     cargo: "Mestre Conselheiro Regional — 1ª Região",
