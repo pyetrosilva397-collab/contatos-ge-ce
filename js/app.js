@@ -36,8 +36,11 @@ const estado = {
 
 const icones = {
   whatsapp: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.3.2-.3.6-1 .1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8.6.3 1.1.4 1.4.5.6.2 1.1.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>`,
+
   telefone: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>`,
+
   copiar: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+
   salvar: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6m3-3h-6"/></svg>`
 };
 
@@ -76,6 +79,8 @@ function formatarTelefone(numero) {
 
   return numero || "";
 }
+
+/* DADOS DOS MEMBROS */
 
 const membros = (typeof MEMBROS !== "undefined" ? MEMBROS : [])
   .map((membro, indice) => {
@@ -166,6 +171,7 @@ function destacar(texto) {
 
   termos.forEach(termo => {
     const seguro = termo.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
     resultado = resultado.replace(
       new RegExp(`(${seguro})`, "gi"),
       "<mark>$1</mark>"
@@ -197,6 +203,7 @@ function criarCartao(membro, destaque, indice) {
   const classes = ["card"];
 
   if (destaque) classes.push("card--featured");
+
   if (!destaque && prioridadeCargo(membro.cargo) <= 2) {
     classes.push("card--lead");
   }
@@ -205,6 +212,7 @@ function criarCartao(membro, destaque, indice) {
     ? `
       <div class="card-phone">
         <span class="num">${telefone}</span>
+
         <button
           type="button"
           class="copy-btn"
@@ -247,11 +255,13 @@ function criarCartao(membro, destaque, indice) {
     <article class="${classes.join(" ")}" style="--i:${indice}">
       <p class="card-cargo">${destacar(membro.cargo)}</p>
       <h3 class="card-nome">${destacar(membro.nome)}</h3>
+
       ${membro.detalhe ? `
         <div class="card-tags">
           <span class="tag">${escapar(membro.detalhe)}</span>
         </div>
       ` : ""}
+
       ${botoes}
     </article>
   `;
@@ -271,9 +281,11 @@ function renderizarDiretorio() {
     elementos.container.innerHTML = `
       <div class="empty">
         <p>Nenhum contato encontrado.</p>
+
         <p class="empty-hint">
           Tente pesquisar por outro nome, cargo ou telefone.
         </p>
+
         <button type="button" class="btn btn-call" id="reset-btn">
           Limpar busca e filtros
         </button>
@@ -298,6 +310,7 @@ function renderizarDiretorio() {
     if (!lista.length) return "";
 
     const destaque = area === CONFIG.areaDestaque;
+
     const id = `area-${normalizar(area).replace(/[^a-z0-9]+/g, "-")}`;
 
     const cartoes = lista.map(membro =>
@@ -310,6 +323,7 @@ function renderizarDiretorio() {
           <p class="section-eyebrow">
             ${lista.length} ${lista.length === 1 ? "contato" : "contatos"}
           </p>
+
           <h2>${escapar(area)}</h2>
         </div>
 
@@ -361,10 +375,16 @@ function renderizarFiltros() {
 
 function abrirFiltro(abrir) {
   elementos.painel.hidden = !abrir;
-  elementos.filtro.setAttribute("aria-expanded", String(abrir));
+
+  elementos.filtro.setAttribute(
+    "aria-expanded",
+    String(abrir)
+  );
 
   if (abrir) {
-    elementos.opcoes.querySelector('[aria-checked="true"]')?.focus();
+    elementos.opcoes
+      .querySelector('[aria-checked="true"]')
+      ?.focus();
   }
 }
 
@@ -372,6 +392,7 @@ function abrirFiltro(abrir) {
 
 function atualizarAtalhos() {
   const nav = $("quicknav");
+
   const secoes = [
     ...elementos.container.querySelectorAll(".section")
   ];
@@ -396,7 +417,10 @@ function atualizarAtalhos() {
 function revelarCartoes() {
   const cartoes = elementos.container.querySelectorAll(".card");
 
-  if (!("IntersectionObserver" in window)) return;
+  if (!("IntersectionObserver" in window)) {
+    cartoes.forEach(cartao => cartao.classList.add("is-visible"));
+    return;
+  }
 
   const observador = new IntersectionObserver((entradas, observer) => {
     entradas.forEach(entrada => {
@@ -418,6 +442,7 @@ async function copiarTelefone(numero) {
     return true;
   } catch {
     const campo = document.createElement("textarea");
+
     campo.value = numero;
     campo.style.position = "fixed";
     campo.style.opacity = "0";
@@ -434,6 +459,7 @@ async function copiarTelefone(numero) {
     }
 
     campo.remove();
+
     return sucesso;
   }
 }
@@ -478,7 +504,9 @@ function salvarContato(membro) {
 
   setTimeout(() => URL.revokeObjectURL(url), 3000);
 
-  mostrarToast(`Contato de ${membro.nome.split(" ")[0]} preparado.`);
+  mostrarToast(
+    `Contato de ${membro.nome.split(" ")[0]} preparado.`
+  );
 }
 
 /* AVISOS */
@@ -511,7 +539,7 @@ function resetar() {
   elementos.busca.focus();
 }
 
-/* EVENTOS */
+/* EVENTOS DA BUSCA */
 
 elementos.busca.addEventListener("input", () => {
   estado.termo = elementos.busca.value;
@@ -530,6 +558,8 @@ elementos.busca.addEventListener("keydown", evento => {
 
 elementos.limpar.addEventListener("click", resetar);
 
+/* EVENTOS DOS FILTROS */
+
 elementos.filtro.addEventListener("click", evento => {
   evento.stopPropagation();
   abrirFiltro(elementos.painel.hidden);
@@ -537,6 +567,7 @@ elementos.filtro.addEventListener("click", evento => {
 
 elementos.opcoes.addEventListener("click", evento => {
   const botao = evento.target.closest(".filter-option");
+
   if (!botao) return;
 
   estado.area = botao.dataset.area;
@@ -567,7 +598,10 @@ document.addEventListener("keydown", evento => {
   if (evento.key === "/" && !digitando) {
     evento.preventDefault();
     elementos.busca.focus();
-    $("controls").scrollIntoView({ behavior: "smooth" });
+
+    $("controls").scrollIntoView({
+      behavior: "smooth"
+    });
   }
 });
 
@@ -577,11 +611,14 @@ elementos.container.addEventListener("click", async evento => {
   const botaoCopiar = evento.target.closest(".copy-btn");
 
   if (botaoCopiar) {
-    const sucesso = await copiarTelefone(botaoCopiar.dataset.copy);
+    const sucesso = await copiarTelefone(
+      botaoCopiar.dataset.copy
+    );
 
     if (sucesso) {
       botaoCopiar.querySelector("span").textContent = "Copiado!";
       botaoCopiar.classList.add("copied");
+
       mostrarToast("Número copiado!");
 
       setTimeout(() => {
@@ -598,7 +635,10 @@ elementos.container.addEventListener("click", async evento => {
   const botaoSalvar = evento.target.closest(".btn-save");
 
   if (botaoSalvar) {
-    const membro = membros[Number(botaoSalvar.dataset.indice)];
+    const membro = membros[
+      Number(botaoSalvar.dataset.indice)
+    ];
+
     salvarContato(membro);
   }
 });
@@ -607,6 +647,7 @@ elementos.container.addEventListener("click", async evento => {
 
 $("quicknav").addEventListener("click", evento => {
   const atalho = evento.target.closest(".chip");
+
   if (!atalho) return;
 
   evento.preventDefault();
@@ -625,8 +666,13 @@ const controles = $("controls");
 window.addEventListener("scroll", () => {
   const mostrar = window.scrollY > 300;
 
-  botaoTopo.classList.toggle("is-shown", mostrar);
-  controles.classList.toggle("is-stuck", window.scrollY > 100);
+  /* Classe compatível com o CSS */
+  botaoTopo.classList.toggle("visible", mostrar);
+
+  controles.classList.toggle(
+    "is-stuck",
+    window.scrollY > 100
+  );
 }, { passive: true });
 
 botaoTopo.addEventListener("click", () => {
