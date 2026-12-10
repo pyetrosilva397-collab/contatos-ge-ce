@@ -10,18 +10,14 @@
   --azul-escuro: #00264D;
   --azul-medio: #164A7A;
   --azul-claro: #EAF1F8;
-
   --dourado: #C5A45E;
   --dourado-claro: #E5D2A0;
-
   --branco: #FFFFFF;
   --fundo: #F4F7FA;
   --texto: #172B40;
   --texto-suave: #68798A;
   --borda: #E1E8EF;
-
   --sombra: 0 12px 35px rgba(0, 38, 77, .08);
-
   --fonte: "Manrope", "Segoe UI", Arial, sans-serif;
   --fonte-titulo: "Cormorant Garamond", Georgia, serif;
 }
@@ -88,9 +84,7 @@ a {
   background: white;
 }
 
-/* =====================================================
-   CABEÇALHO
-===================================================== */
+/* CABEÇALHO */
 
 .hero {
   position: relative;
@@ -108,18 +102,8 @@ a {
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(
-      115deg,
-      transparent 49.8%,
-      rgba(255,255,255,.025) 50%,
-      transparent 50.2%
-    ),
-    linear-gradient(
-      65deg,
-      transparent 49.8%,
-      rgba(255,255,255,.025) 50%,
-      transparent 50.2%
-    );
+    linear-gradient(115deg, transparent 49.8%, rgba(255,255,255,.025) 50%, transparent 50.2%),
+    linear-gradient(65deg, transparent 49.8%, rgba(255,255,255,.025) 50%, transparent 50.2%);
   background-size: 95px 95px;
 }
 
@@ -359,9 +343,7 @@ a {
   letter-spacing: .2em;
 }
 
-/* =====================================================
-   BUSCA E FILTROS
-===================================================== */
+/* BUSCA E FILTROS */
 
 #controls-sentinel {
   height: 1px;
@@ -594,9 +576,7 @@ a {
   color: var(--branco);
 }
 
-/* =====================================================
-   DIRETÓRIO
-===================================================== */
+/* DIRETÓRIO */
 
 .directory {
   min-height: 350px;
@@ -686,10 +666,7 @@ a {
   border-radius: 5px;
   background: var(--branco);
   box-shadow: 0 4px 15px rgba(0,38,77,.035);
-  transition:
-    transform .25s,
-    box-shadow .25s,
-    border-color .25s;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
   animation: card-in .45s both;
   animation-delay: calc(var(--i, 0) * 30ms);
 }
@@ -701,12 +678,7 @@ a {
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(
-    90deg,
-    var(--dourado),
-    var(--dourado-claro),
-    transparent
-  );
+  background: linear-gradient(90deg, var(--dourado), var(--dourado-claro), transparent);
 }
 
 .card:hover {
@@ -721,11 +693,7 @@ a {
 
 .card--featured::before {
   height: 4px;
-  background: linear-gradient(
-    90deg,
-    var(--dourado),
-    var(--azul-medio)
-  );
+  background: linear-gradient(90deg, var(--dourado), var(--azul-medio));
 }
 
 .card--lead {
@@ -911,9 +879,7 @@ mark {
   color: var(--branco);
 }
 
-/* =====================================================
-   RODAPÉ
-===================================================== */
+/* RODAPÉ */
 
 .footer {
   position: relative;
@@ -979,9 +945,7 @@ mark {
   text-transform: uppercase;
 }
 
-/* =====================================================
-   VOLTAR AO TOPO
-===================================================== */
+/* VOLTAR AO TOPO */
 
 .fab-top {
   position: fixed;
@@ -1012,6 +976,7 @@ mark {
   stroke-width: 1.8;
 }
 
+/* Compatível com a classe usada no JavaScript */
 .fab-top.is-shown {
   opacity: 1;
   visibility: visible;
@@ -1057,9 +1022,7 @@ mark {
   }
 }
 
-/* =====================================================
-   TABLETS
-===================================================== */
+/* TABLETS */
 
 @media (max-width: 900px) {
   .hero-inner {
@@ -1089,9 +1052,7 @@ mark {
   }
 }
 
-/* =====================================================
-   CELULARES
-===================================================== */
+/* CELULARES */
 
 @media (max-width: 600px) {
   html {
